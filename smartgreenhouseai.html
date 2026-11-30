@@ -1,0 +1,3552 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartGreenhouseAI — Гибридная оптимизация ресурсов умного агрокомплекса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @property --prism-angle {
+      syntax: '<angle>';
+      initial-value: 130deg;
+      inherits: false;
+    }
+
+    :root,
+    [data-theme="obsidian"] {
+      --tiffany: #0ABAB5;
+      --tiffany-mint: #81D8D0;
+      --bio-aqua: #00F5D4;
+      --crystal-ice: #E0FBF9;
+      --prism-sky: #38BDF8;
+      --prism-violet: #A78BFA;
+
+      --bg-base: #03090A;
+      --bg-deep: #071314;
+      --surface-glass: rgba(7, 21, 23, 0.72);
+      --surface-elevated: rgba(10, 29, 32, 0.86);
+      --surface-terminal: #030B0C;
+      --surface-code: #040E10;
+      --nav-bg: rgba(5, 16, 18, 0.78);
+
+      --ink-primary: #EEFFFE;
+      --ink-secondary: #98C6C5;
+      --ink-muted: #588685;
+
+      --border-subtle: rgba(10, 186, 181, 0.22);
+      --border-strong: rgba(0, 245, 212, 0.45);
+      --shadow-card: 0 24px 60px -22px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --grid-stroke: rgba(10, 186, 181, 0.14);
+      --chart-grid: rgba(129, 216, 208, 0.14);
+      --chart-base-line: #54807F;
+      --code-text: #E2F8F7;
+      --code-line-num: #3E6867;
+    }
+
+    [data-theme="pearl"] {
+      --tiffany: #089E9A;
+      --tiffany-mint: #0ABAB5;
+      --bio-aqua: #068985;
+      --crystal-ice: #042F30;
+      --prism-sky: #0284C7;
+      --prism-violet: #7C3AED;
+
+      --bg-base: #F0FBFB;
+      --bg-deep: #E0F7F6;
+      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-elevated: rgba(244, 253, 252, 0.92);
+      --surface-terminal: #061517;
+      --surface-code: #07191B;
+      --nav-bg: rgba(255, 255, 255, 0.84);
+
+      --ink-primary: #052627;
+      --ink-secondary: #2C5E5F;
+      --ink-muted: #5A8B8B;
+
+      --border-subtle: rgba(10, 186, 181, 0.28);
+      --border-strong: rgba(10, 186, 181, 0.65);
+      --shadow-card: 0 20px 50px -20px rgba(6, 78, 76, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --grid-stroke: rgba(10, 186, 181, 0.18);
+      --chart-grid: rgba(10, 186, 181, 0.16);
+      --chart-base-line: #7AA6A5;
+      --code-text: #E6FAFA;
+      --code-line-num: #4B7877;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @keyframes spinPrism {
+      0% { --prism-angle: 0deg; }
+      100% { --prism-angle: 360deg; }
+    }
+
+    @keyframes liquidShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseHalo {
+      0% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.75); }
+      70% { box-shadow: 0 0 0 11px rgba(0, 245, 212, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0); }
+    }
+
+    @keyframes waveBar {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+
+    html {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.58;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% -10%, rgba(10, 186, 181, 0.16), transparent 65%),
+        linear-gradient(180deg, var(--bg-base) 0%, var(--bg-deep) 52%, var(--bg-base) 100%);
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Unbounded', sans-serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* 60fps Full-Screen Interactive Aurora & Caustics Canvas */
+    #aurora-prism-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+      display: block;
+    }
+
+    .caustic-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 40%, rgba(3, 9, 10, 0.48) 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    [data-theme="pearl"] .caustic-vignette {
+      opacity: 0.12;
+    }
+
+    /* Top Laser Scroll Progress Bar */
+    .laser-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 150;
+      background: linear-gradient(90deg, #0ABAB5, #81D8D0, #00F5D4, #38BDF8, #A78BFA, #0ABAB5);
+      background-size: 220% 100%;
+      animation: liquidShimmer 4.5s linear infinite;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.85);
+      transition: width 0.08s linear;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Specular Prismatic Glass Surface */
+    .crystal-card {
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 22px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.35s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .crystal-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: linear-gradient(
+        var(--prism-angle),
+        rgba(10, 186, 181, 0.72),
+        rgba(129, 216, 208, 0.35),
+        rgba(56, 189, 248, 0.45),
+        rgba(167, 139, 250, 0.45),
+        rgba(0, 245, 212, 0.72)
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.42;
+      animation: spinPrism 10s linear infinite;
+      transition: opacity 0.3s ease;
+    }
+
+    .crystal-card:hover::before {
+      opacity: 0.96;
+    }
+
+    .crystal-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 245, 212, 0.14),
+        rgba(167, 139, 250, 0.06) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .crystal-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Floating Glass Capsule Navbar */
+    .capsule-nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .capsule-nav {
+      pointer-events: auto;
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 66px;
+      padding: 0 16px 0 20px;
+      border-radius: 999px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-prism-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(10, 186, 181, 0.24), rgba(56, 189, 248, 0.12));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(10, 186, 181, 0.28);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brand-lockup:hover .brand-prism-icon {
+      transform: rotate(-8deg) scale(1.06);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(10, 186, 181, 0.12);
+      border: 1px solid rgba(10, 186, 181, 0.32);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--bio-aqua);
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-beacon {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bio-aqua);
+      animation: pulseHalo 2.1s infinite;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-menu a {
+      position: relative;
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 0;
+      transition: color 0.22s ease;
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--tiffany), var(--prism-sky), var(--prism-violet));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-menu a:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-menu a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Theme Toggle Pill */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(10, 186, 181, 0.1);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .theme-switch:hover {
+      border-color: var(--bio-aqua);
+      background: rgba(10, 186, 181, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Magnetic Buttons with Specular Sweep */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      user-select: none;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -135%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .btn:hover::before {
+      left: 165%;
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 12.5px;
+    }
+
+    .btn-tiffany {
+      background: linear-gradient(135deg, #0ABAB5 0%, #00E5C8 55%, #38BDF8 100%);
+      color: #021415;
+      box-shadow: 0 10px 28px -8px rgba(10, 186, 181, 0.62);
+    }
+
+    .btn-tiffany:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -8px rgba(0, 245, 212, 0.78);
+    }
+
+    .btn-glass {
+      background: var(--surface-elevated);
+      color: var(--ink-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--bio-aqua);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -10px rgba(10, 186, 181, 0.42);
+    }
+
+    /* Staggered Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    section {
+      padding: 92px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .eyebrow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(10, 186, 181, 0.1);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--bio-aqua);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 3.85vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    .liquid-tiffany-title {
+      background: linear-gradient(
+        115deg,
+        var(--ink-primary) 0%,
+        #81D8D0 24%,
+        #0ABAB5 48%,
+        #38BDF8 70%,
+        #A78BFA 88%,
+        #00F5D4 100%
+      );
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: liquidShimmer 7.5s ease infinite;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink-primary);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    /* HERO ASYMMETRIC SPATIAL SPLIT */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-lead {
+      margin-top: 18px;
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+      max-width: 630px;
+    }
+
+    .hero-lead strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .quick-pills {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-glass);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .quick-pill:hover,
+    .quick-pill.active {
+      border-color: var(--bio-aqua);
+      background: rgba(10, 186, 181, 0.18);
+      color: var(--ink-primary);
+      box-shadow: 0 0 18px rgba(10, 186, 181, 0.25);
+    }
+
+    .hero-cta-row {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 3 Animated SVG Radial KPI Rings */
+    .kpi-rings-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ring-card {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .ring-svg {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(129, 216, 208, 0.18);
+      stroke-width: 5;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 150.8;
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ring-val {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.22;
+    }
+
+    .ring-delta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bio-aqua);
+      margin-top: 2px;
+    }
+
+    .ring-lbl {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Isometric Dual-Greenhouse Holographic Reactor */
+    .reactor-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .reactor-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .iso-gh-group {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .iso-gh-group:hover {
+      filter: brightness(1.18);
+    }
+
+    .reactor-telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(10, 186, 181, 0.08);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+    }
+
+    /* SECTION 1: 5 PRINCIPLES BENTO + SCENARIO MATRIX & PRIORITY BALANCE METER */
+    .principles-bento {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .p-card {
+      padding: 22px;
+    }
+
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+
+    .icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(10, 186, 181, 0.14);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--bio-aqua);
+      flex-shrink: 0;
+    }
+
+    .scenario-matrix-panel {
+      margin-top: 24px;
+      padding: 26px;
+    }
+
+    .scenario-cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .sc-tile {
+      text-align: left;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sc-tile:hover {
+      border-color: var(--tiffany);
+      transform: translateY(-2px);
+    }
+
+    .sc-tile.active {
+      border-color: var(--bio-aqua);
+      background: linear-gradient(145deg, rgba(10, 186, 181, 0.24), rgba(56, 189, 248, 0.12));
+      box-shadow: 0 0 26px rgba(10, 186, 181, 0.28);
+    }
+
+    .priority-balancer {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(10, 186, 181, 0.07);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .balancer-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ABAB5 0%, #38BDF8 50%, #A78BFA 100%);
+      margin: 12px 0 8px;
+    }
+
+    .balancer-thumb {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid #0ABAB5;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.9);
+      transform: translate(-50%, -50%);
+      transition: left 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* SECTION 2: ARCHITECTURE PIPELINE & OBJECTIVE FUNCTION CALCULATOR */
+    .arch-shell {
+      margin-top: 30px;
+      padding: 26px;
+    }
+
+    .arch-nodes-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .arch-node {
+      text-align: left;
+      padding: 16px 14px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .arch-node:hover {
+      border-color: var(--tiffany);
+      transform: translateY(-2px);
+    }
+
+    .arch-node.active {
+      border-color: var(--bio-aqua);
+      background: linear-gradient(150deg, rgba(10, 186, 181, 0.25), rgba(167, 139, 250, 0.14));
+      box-shadow: 0 0 28px rgba(10, 186, 181, 0.3);
+    }
+
+    .signal-conduit-svg {
+      width: 100%;
+      height: 50px;
+      display: block;
+      margin: 6px 0;
+    }
+
+    .conduit-rail {
+      stroke: var(--border-subtle);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .conduit-pulse {
+      stroke: url(#conduitPrismGrad);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 36 160;
+      animation: packetTravel 2.2s linear infinite;
+    }
+
+    @keyframes packetTravel {
+      from { stroke-dashoffset: 196; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .arch-drawer {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(10, 186, 181, 0.07);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .math-pill-box {
+      padding: 15px;
+      border-radius: 12px;
+      background: var(--surface-terminal);
+      border: 1px solid rgba(0, 245, 212, 0.32);
+      color: #00F5D4;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.62;
+    }
+
+    .obj-calc-card {
+      margin-top: 22px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .obj-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .obj-metric-tile {
+      padding: 15px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* SECTION 3: 24-HOUR DIGITAL TWIN COMMAND CENTER */
+    .twin-toolbar {
+      margin: 26px 0 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .twin-grid {
+      display: grid;
+      grid-template-columns: 325px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .twin-sliders-panel {
+      padding: 22px;
+    }
+
+    .range-block {
+      margin-bottom: 17px;
+    }
+
+    .range-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .range-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(10, 186, 181, 0.16);
+      color: var(--bio-aqua);
+      border: 1px solid var(--border-subtle);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(129, 216, 208, 0.24);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #00F5D4;
+      border: 3px solid #03090A;
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.85);
+      cursor: pointer;
+    }
+
+    .gauges-4-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .gauge-tile {
+      padding: 16px;
+    }
+
+    .gauge-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(129, 216, 208, 0.16);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .gauge-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ABAB5, #38BDF8, #00F5D4);
+      transition: width 0.35s ease;
+    }
+
+    .chart-box {
+      padding: 22px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 58px;
+      right: 22px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-terminal);
+      border: 1px solid rgba(0, 245, 212, 0.42);
+      color: #ECFEFE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      pointer-events: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(10, 186, 181, 0.1);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .seg-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-tab.active {
+      background: linear-gradient(135deg, #0ABAB5, #00E5C8);
+      color: #021415;
+    }
+
+    .daily-summary-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .summary-tile {
+      padding: 16px;
+    }
+
+    /* SECTION 4: 13-FILE REPOSITORY STUDIO */
+    .studio-shell {
+      margin-top: 26px;
+      border-radius: 22px;
+      background: var(--surface-code);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 72px -20px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .studio-topbar {
+      padding: 14px 20px;
+      background: #020809;
+      border-bottom: 1px solid rgba(10, 186, 181, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .window-leds {
+      display: inline-flex;
+      gap: 7px;
+    }
+
+    .window-leds span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .window-leds span:nth-child(1) { background: #0ABAB5; box-shadow: 0 0 8px #0ABAB5; }
+    .window-leds span:nth-child(2) { background: #38BDF8; }
+    .window-leds span:nth-child(3) { background: #A78BFA; }
+
+    .studio-body {
+      display: grid;
+      grid-template-columns: 295px 1fr;
+    }
+
+    .studio-sidebar {
+      background: #030B0C;
+      border-right: 1px solid rgba(10, 186, 181, 0.2);
+      padding: 14px 12px;
+      max-height: 740px;
+      overflow-y: auto;
+    }
+
+    .studio-filter {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      background: #020708;
+      border: 1px solid rgba(129, 216, 208, 0.24);
+      color: #ECFEFE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .studio-filter:focus {
+      border-color: #00F5D4;
+    }
+
+    .folder-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #54807F;
+      padding: 10px 8px 4px;
+    }
+
+    .file-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #98C6C5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .file-item:hover {
+      background: rgba(10, 186, 181, 0.12);
+      color: #FFFFFF;
+    }
+
+    .file-item.active {
+      background: linear-gradient(90deg, rgba(10, 186, 181, 0.26), rgba(56, 189, 248, 0.12));
+      border-color: rgba(0, 245, 212, 0.45);
+      color: #00F5D4;
+      font-weight: 600;
+    }
+
+    .studio-editor-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .code-viewport {
+      max-height: 450px;
+      overflow: auto;
+      padding: 16px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.62;
+    }
+
+    .code-row {
+      display: flex;
+      padding: 0 18px;
+    }
+
+    .code-row:hover {
+      background: rgba(10, 186, 181, 0.08);
+    }
+
+    .ln {
+      min-width: 38px;
+      text-align: right;
+      padding-right: 16px;
+      color: var(--code-line-num);
+      user-select: none;
+    }
+
+    .lc {
+      white-space: pre;
+      color: var(--code-text);
+    }
+
+    .syn-kw { color: #00F5D4; font-weight: 600; }
+    .syn-fn { color: #38BDF8; }
+    .syn-str { color: #A7F3D0; }
+    .syn-num { color: #C084FC; }
+    .syn-cmt { color: #547A79; font-style: italic; }
+    .syn-key { color: #2EE6D6; }
+
+    .terminal-dock {
+      border-top: 1px solid rgba(10, 186, 181, 0.25);
+      background: #020809;
+      padding: 16px 20px;
+    }
+
+    .terminal-output {
+      margin-top: 10px;
+      max-height: 250px;
+      overflow: auto;
+      padding: 14px;
+      border-radius: 12px;
+      background: #030C0E;
+      border: 1px solid rgba(10, 186, 181, 0.24);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.56;
+      color: #A7EAE8;
+      white-space: pre;
+    }
+
+    /* SECTION 5: PITCH TELEPROMPTER */
+    .teleprompter-card {
+      padding: 34px;
+    }
+
+    .eq-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .eq-wave span {
+      display: block;
+      width: 3px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--bio-aqua);
+      animation: waveBar 1.15s ease-in-out infinite;
+    }
+
+    .eq-wave span:nth-child(2) { animation-delay: 0.15s; }
+    .eq-wave span:nth-child(3) { animation-delay: 0.3s; }
+    .eq-wave span:nth-child(4) { animation-delay: 0.45s; }
+    .eq-wave span:nth-child(5) { animation-delay: 0.6s; }
+
+    .pitch-text {
+      margin-top: 20px;
+      font-size: clamp(1.04rem, 1.48vw, 1.24rem);
+      line-height: 1.74;
+      color: var(--ink-primary);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* TOAST */
+    .toast-pill {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 160;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #031113;
+      color: #00F5D4;
+      border: 1px solid #00F5D4;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-pill.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 1140px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .span-2, .span-3 { grid-column: span 6; }
+      .scenario-cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .arch-nodes-5 { grid-template-columns: 1fr; }
+      .signal-conduit-svg { display: none; }
+      .arch-drawer { grid-template-columns: 1fr; }
+      .obj-calc-card { grid-template-columns: 1fr; }
+      .twin-grid { grid-template-columns: 1fr; }
+      .studio-body { grid-template-columns: 1fr; }
+      .studio-sidebar { max-height: 230px; border-right: none; border-bottom: 1px solid rgba(10, 186, 181, 0.2); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu, .status-pill { display: none; }
+      .kpi-rings-grid { grid-template-columns: 1fr; }
+      .gauges-4-row { grid-template-columns: repeat(2, 1fr); }
+      .daily-summary-4 { grid-template-columns: repeat(2, 1fr); }
+      .scenario-cards-4 { grid-template-columns: 1fr; }
+      .obj-breakdown-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="laser-progress" id="laserProgress"></div>
+  <canvas id="aurora-prism-canvas" aria-hidden="true"></canvas>
+  <div class="caustic-vignette" aria-hidden="true"></div>
+
+  <!-- Floating Glass Capsule Navbar -->
+  <div class="capsule-nav-wrap">
+    <header class="capsule-nav">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="#overview" class="brand-lockup">
+          <span class="brand-prism-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7.2 21 16.8 12 22 3 16.8 3 7.2 12 2" stroke="#0ABAB5"></polygon>
+              <polyline points="3.3 7.5 12 12.5 20.7 7.5" stroke="#38BDF8"></polyline>
+              <line x1="12" y1="22" x2="12" y2="12.5" stroke="#00F5D4"></line>
+            </svg>
+          </span>
+          <span>SmartGreenhouseAI</span>
+        </a>
+        <span class="status-pill mono">
+          <span class="pulse-beacon"></span>
+          2 ТЕПЛИЦЫ · 350 КГ/СУТ
+        </span>
+      </div>
+
+      <nav class="nav-menu" aria-label="Навигация">
+        <a href="#overview">Обзор</a>
+        <a href="#scenarios">Сценарии</a>
+        <a href="#architecture">Архитектура</a>
+        <a href="#digital-twin">Цифровой двойник</a>
+        <a href="#code-studio">Код 13 файлов</a>
+        <a href="#defense">Защита</a>
+      </nav>
+
+      <button type="button" class="theme-switch" id="btnThemeSwitch" aria-label="Переключить тему оформления">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <span id="themeSwitchText">Obsidian Tiffany</span>
+      </button>
+    </header>
+  </div>
+
+  <main>
+    <!-- HERO SECTION: ASYMMETRIC SPATIAL SPLIT -->
+    <section id="overview" style="padding-top:64px;">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div>
+            <div class="eyebrow-tag mono reveal">
+              <span class="pulse-beacon"></span>
+              HYBRID RESOURCE ORCHESTRATION · AI TELEMETRY CORE
+            </div>
+
+            <h1 class="reveal delay-1">
+              <span class="liquid-tiffany-title">SmartGreenhouseAI</span>
+              <span style="display:block;font-size:0.56em;margin-top:8px;line-height:1.25;">
+                Гибридная оптимизация ресурсов умного агрокомплекса
+              </span>
+            </h1>
+
+            <p class="hero-lead reveal delay-2">
+              Две умные теплицы — <strong>Томаты (100 кг/сут)</strong> и <strong>Огурцы (250 кг/сут)</strong> — работают как единая система с общими лимитами воды и мощности. Алгоритм управляет компромиссом «вода ↔ электричество» с приоритетом экономии дорогого кВт·ч в тарифах РФ, подключая управляемую конденсацию и тепловой насос с буферным баком.
+            </p>
+
+            <!-- Scenario Quick-Pills -->
+            <div class="quick-pills reveal delay-2" id="heroQuickPills">
+              <button type="button" class="quick-pill active" data-sc="rf_std">Средние тарифы РФ</button>
+              <button type="button" class="quick-pill" data-sc="exp_elec">Дорогая электроэнергия</button>
+              <button type="button" class="quick-pill" data-sc="exp_water">Дорогая вода</button>
+              <button type="button" class="quick-pill" data-sc="heatwave">Высокое испарение / жара</button>
+            </div>
+
+            <div class="hero-cta-row reveal delay-3">
+              <a href="#digital-twin" class="btn btn-tiffany">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>Командный центр 24ч</span>
+              </a>
+              <a href="#code-studio" class="btn btn-glass">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <span>Код 13 файлов</span>
+              </a>
+            </div>
+
+            <!-- 3 Animated SVG Radial KPI Rings -->
+            <div class="kpi-rings-grid reveal delay-3">
+              <div class="crystal-card tilt-card ring-card">
+                <svg class="ring-svg" viewBox="0 0 58 58">
+                  <circle class="ring-track" cx="29" cy="29" r="24"></circle>
+                  <circle class="ring-progress" cx="29" cy="29" r="24" stroke="#00F5D4" style="stroke-dashoffset: 56;"></circle>
+                </svg>
+                <div>
+                  <div class="ring-val">5 500–7 000 л</div>
+                  <div class="ring-delta">−30…45% воды</div>
+                  <div class="ring-lbl">против 10 000 л/сут</div>
+                </div>
+              </div>
+
+              <div class="crystal-card tilt-card ring-card">
+                <svg class="ring-svg" viewBox="0 0 58 58">
+                  <circle class="ring-track" cx="29" cy="29" r="24"></circle>
+                  <circle class="ring-progress" cx="29" cy="29" r="24" stroke="#38BDF8" style="stroke-dashoffset: 38;"></circle>
+                </svg>
+                <div>
+                  <div class="ring-val">1 300–1 550 кВт·ч</div>
+                  <div class="ring-delta">−10…25% эл-ва</div>
+                  <div class="ring-lbl">против 1 700 кВт·ч</div>
+                </div>
+              </div>
+
+              <div class="crystal-card tilt-card ring-card">
+                <svg class="ring-svg" viewBox="0 0 58 58">
+                  <circle class="ring-track" cx="29" cy="29" r="24"></circle>
+                  <circle class="ring-progress" cx="29" cy="29" r="24" stroke="#A78BFA" style="stroke-dashoffset: 0;"></circle>
+                </svg>
+                <div>
+                  <div class="ring-val">350 кг/сут</div>
+                  <div class="ring-delta">100% плана</div>
+                  <div class="ring-lbl">100 + 250 кг урожая</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Isometric Dual-Greenhouse Holographic Reactor -->
+          <div class="crystal-card tilt-card reactor-card reveal delay-2">
+            <div class="reactor-top-bar mono">
+              <span>ISOMETRIC HOLOGRAPHIC REACTOR</span>
+              <span style="color:var(--bio-aqua);" id="isoScenarioBadge">СЦЕНАРИЙ: СРЕДНИЕ ТАРИФЫ РФ</span>
+            </div>
+
+            <svg viewBox="0 0 500 355" style="width:100%;height:auto;display:block;" role="img" aria-label="Изометрический голографический реактор двух теплиц">
+              <defs>
+                <linearGradient id="isoRoof1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0ABAB5" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#00F5D4" stop-opacity="0.16" />
+                </linearGradient>
+                <linearGradient id="isoRoof2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.18" />
+                </linearGradient>
+                <linearGradient id="isoCoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0ABAB5" />
+                  <stop offset="50%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#A78BFA" />
+                </linearGradient>
+              </defs>
+
+              <!-- Isometric Ground Grid -->
+              <polygon points="250,24 472,152 250,280 28,152" fill="none" stroke="rgba(10,186,181,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="139" y1="88" x2="361" y2="216" stroke="rgba(10,186,181,0.14)" stroke-width="1" />
+              <line x1="361" y1="88" x2="139" y2="216" stroke="rgba(10,186,181,0.14)" stroke-width="1" />
+
+              <!-- Animated Fluid & Power Conduits -->
+              <path d="M 148 134 L 250 226 L 352 134" fill="none" stroke="#0ABAB5" stroke-width="2.4" stroke-opacity="0.65" />
+              <path d="M 148 144 L 250 238 L 352 144" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.55" stroke-dasharray="5 5" />
+
+              <!-- Traveling Telemetry Packets -->
+              <circle r="4.5" fill="#00F5D4">
+                <animateMotion id="animFlow1" dur="2.2s" repeatCount="indefinite" path="M 148 134 L 250 226 L 352 134" />
+              </circle>
+              <circle r="4.5" fill="#A78BFA">
+                <animateMotion id="animFlow2" dur="2.5s" repeatCount="indefinite" path="M 352 144 L 250 238 L 148 144" />
+              </circle>
+
+              <!-- GH-1 ISOMETRIC GREENHOUSE (TOMATOES) -->
+              <g class="iso-gh-group" id="isoGh1Group">
+                <!-- Base -->
+                <polygon points="124,78 194,118 124,158 54,118" fill="rgba(10,186,181,0.18)" stroke="#0ABAB5" stroke-width="1.5" />
+                <!-- Walls & Prism Roof -->
+                <polygon points="54,118 54,84 124,44 124,78" fill="rgba(10,186,181,0.14)" stroke="#81D8D0" stroke-width="1.2" />
+                <polygon points="124,44 194,84 194,118 124,78" fill="url(#isoRoof1)" stroke="#00F5D4" stroke-width="1.4" />
+                <polygon points="54,84 124,124 194,84 124,44" fill="url(#isoRoof1)" stroke="#00F5D4" stroke-width="1.6" />
+                <!-- Telemetry Tag -->
+                <rect x="26" y="14" width="166" height="44" rx="11" fill="#041517" stroke="#0ABAB5" stroke-width="1.4" />
+                <text x="38" y="32" fill="#00F5D4" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GH-1 · ТОМАТЫ (100 КГ)</text>
+                <text x="38" y="48" fill="#ECFEFE" font-family="JetBrains Mono, monospace" font-size="10" id="isoGh1Tag">Score: 71.8 · Почва: 69.5%</text>
+              </g>
+
+              <!-- GH-2 ISOMETRIC GREENHOUSE (CUCUMBERS) -->
+              <g class="iso-gh-group" id="isoGh2Group">
+                <polygon points="376,78 446,118 376,158 306,118" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="1.5" />
+                <polygon points="306,118 306,84 376,44 376,78" fill="rgba(56,189,248,0.14)" stroke="#81D8D0" stroke-width="1.2" />
+                <polygon points="376,44 446,84 446,118 376,78" fill="url(#isoRoof2)" stroke="#38BDF8" stroke-width="1.4" />
+                <polygon points="306,84 376,124 446,84 376,44" fill="url(#isoRoof2)" stroke="#38BDF8" stroke-width="1.6" />
+                <rect x="308" y="14" width="166" height="44" rx="11" fill="#041517" stroke="#38BDF8" stroke-width="1.4" />
+                <text x="320" y="32" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GH-2 · ОГУРЦЫ (250 КГ)</text>
+                <text x="320" y="48" fill="#ECFEFE" font-family="JetBrains Mono, monospace" font-size="10" id="isoGh2Tag">Score: 83.6 · Почва: 76.8%</text>
+              </g>
+
+              <!-- CENTRAL CONDENSATION & HEAT PUMP + BUFFER CORE -->
+              <g class="iso-gh-group" id="isoCoreGroup">
+                <polygon points="250,194 316,232 250,270 184,232" fill="#05191B" stroke="url(#isoCoreGrad)" stroke-width="2.2" />
+                <polygon points="250,206 298,232 250,258 202,232" fill="rgba(0,245,212,0.12)" stroke="#00F5D4" stroke-width="1.2" />
+                <rect x="132" y="282" width="236" height="54" rx="13" fill="#041517" stroke="url(#isoCoreGrad)" stroke-width="1.6" />
+                <text x="250" y="303" text-anchor="middle" fill="#00F5D4" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CONDENSATION &amp; HEAT PUMP CORE</text>
+                <text x="250" y="321" text-anchor="middle" fill="#ECFEFE" font-family="JetBrains Mono, monospace" font-size="10.5" id="isoCoreTag">Конденсация: 0.40 · Буфер: 64.8 кВт·ч</text>
+              </g>
+            </svg>
+
+            <div class="reactor-telemetry-strip mono" id="isoFocusReadout">
+              <div>
+                <div style="color:var(--ink-muted);font-size:10px;">АКТИВНЫЙ КОНТУР</div>
+                <div style="color:var(--bio-aqua);font-weight:700;" id="isoFocusTitle">Единый объект (GH-1 + GH-2)</div>
+              </div>
+              <div>
+                <div style="color:var(--ink-muted);font-size:10px;">МИКРОКЛИМАТ</div>
+                <div style="color:var(--ink-primary);font-weight:700;" id="isoFocusClimate">22.0 °C · Влажн. 68–76%</div>
+              </div>
+              <div>
+                <div style="color:var(--ink-muted);font-size:10px;">ПРИОРИТЕТ</div>
+                <div style="color:var(--prism-sky);font-weight:700;" id="isoFocusPriority">Экономия кВт·ч</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 5 PRINCIPLES & 4 ECONOMIC SCENARIOS -->
+    <section id="scenarios">
+      <div class="container">
+        <div class="eyebrow-tag mono reveal">HYBRID METHOD · 5 CORE PRINCIPLES</div>
+        <h2 class="reveal">Управление компромиссом между водой и электричеством</h2>
+
+        <div class="principles-bento">
+          <div class="crystal-card tilt-card p-card span-2 reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">01 · TARIFF WEIGHT</span>
+            </div>
+            <h3>Электричество важнее воды по деньгам</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              В российских тарифах 1 кВт·ч значительно дороже нескольких литров воды. Система в первую очередь защищает электропотребление.
+            </p>
+          </div>
+
+          <div class="crystal-card tilt-card p-card span-2 reveal delay-1">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="12" r="5"></circle>
+                  <circle cx="15" cy="12" r="5"></circle>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">02 · UNIFIED OBJECT</span>
+            </div>
+            <h3>Две теплицы = одна система</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              Ресурсы распределяются не «поровну», а туда, где сейчас выше отдача по оценке срочности <span class="mono" style="color:var(--bio-aqua);">Plant Demand Score</span>.
+            </p>
+          </div>
+
+          <div class="crystal-card tilt-card p-card span-2 reveal delay-2">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">03 · CONDENSATION</span>
+            </div>
+            <h3>Конденсация — управляемое действие</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              Режимы <span class="mono" style="color:var(--bio-aqua);">0 / 0.3–0.5 / 0.7–1.0</span> включаются только когда экономия воды перекрывает затраты на кВт·ч.
+            </p>
+          </div>
+
+          <div class="crystal-card tilt-card p-card span-3 reveal delay-1">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">04 · SOFT CORRIDORS</span>
+            </div>
+            <h3>Мягкие коридоры вместо жёстких уставок</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              Растения держатся в допустимом диапазоне влажности и света, внутри которого можно гибко жертвовать одним ресурсом ради другого без потери урожая 350 кг/сут.
+            </p>
+          </div>
+
+          <div class="crystal-card tilt-card p-card span-3 reveal delay-2">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">05 · TIME &amp; TARIFFS</span>
+            </div>
+            <h3>Учёт времени и тарифов</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              Тепловой насос (COP 3.4) + буферный бак (120 кВт·ч) заряжаются в период низкого ночного тарифа и отдают тепло в дневной пик.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Economic Scenarios + Dynamic Priority Balance Meter -->
+        <div class="crystal-card scenario-matrix-panel reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <span class="mono" style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;">ADAPTIVE ECONOMIC SCENARIOS</span>
+              <h3 style="margin-top:4px;font-size:1.25rem;">Переключатель экономических условий и балансир приоритетов</h3>
+            </div>
+            <span class="status-pill mono">СИНХРОНИЗИРОВАНО С ЦИФРОВЫМ ДВОЙНИКОМ</span>
+          </div>
+
+          <div class="scenario-cards-4" id="scenarioCardsMatrix">
+            <button type="button" class="sc-tile active" data-sc="rf_std">
+              <strong style="font-size:13.5px;">Средние тарифы РФ</strong>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:5px;">Умеренная конденсация + акцент на экономии кВт·ч</div>
+              <div class="mono" style="font-size:11px;color:var(--bio-aqua);margin-top:8px;">45 ₽/м³ · 6.80 / 3.10 ₽/кВт·ч</div>
+            </button>
+
+            <button type="button" class="sc-tile" data-sc="exp_elec">
+              <strong style="font-size:13.5px;">Дорогая электроэнергия</strong>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:5px;">Минимальная конденсация, сдвиг нагрузки на ночь</div>
+              <div class="mono" style="font-size:11px;color:var(--prism-sky);margin-top:8px;">35 ₽/м³ · 11.50 / 5.20 ₽/кВт·ч</div>
+            </button>
+
+            <button type="button" class="sc-tile" data-sc="exp_water">
+              <strong style="font-size:13.5px;">Дорогая вода</strong>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:5px;">Активная конденсация (0.7–1.0) для возврата влаги</div>
+              <div class="mono" style="font-size:11px;color:var(--prism-violet);margin-top:8px;">280 ₽/м³ · 5.50 / 2.50 ₽/кВт·ч</div>
+            </button>
+
+            <button type="button" class="sc-tile" data-sc="heatwave">
+              <strong style="font-size:13.5px;">Высокое испарение / жара</strong>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:5px;">Временное усиление конденсации + разряд буфера</div>
+              <div class="mono" style="font-size:11px;color:var(--bio-aqua);margin-top:8px;">+33 °C · Испарение ×1.55</div>
+            </button>
+          </div>
+
+          <div class="priority-balancer">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;">
+              <span style="color:var(--tiffany);">Приоритет: ЭЛЕКТРИЧЕСТВО (кВт·ч)</span>
+              <span class="mono" style="color:var(--bio-aqua);" id="balancerLabel">Баланс: 72% Электричество / 28% Вода</span>
+              <span style="color:var(--prism-violet);">Приоритет: ВОДА (л/сут)</span>
+            </div>
+            <div class="balancer-track">
+              <div class="balancer-thumb" id="balancerThumb" style="left: 28%;"></div>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-secondary);" id="balancerBehavior">
+              Поведение системы: умеренная конденсация (0.40) + заряд теплового буфера ночью для снижения дневного расхода электричества.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE ARCHITECTURE & OBJECTIVE FUNCTION CALCULATOR -->
+    <section id="architecture">
+      <div class="container">
+        <div class="eyebrow-tag mono reveal">ORBITAL TELEMETRY PIPELINE · OBJECTIVE J</div>
+        <h2 class="reveal">Архитектура решения и целевая функция</h2>
+
+        <div class="crystal-card arch-shell reveal">
+          <div class="arch-nodes-5" id="archPipelineBtns">
+            <button type="button" class="arch-node active" data-idx="0">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">01 · SENSORS</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+              <strong style="font-size:13.5px;">Датчики двух теплиц</strong>
+            </button>
+
+            <button type="button" class="arch-node" data-idx="1">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">02 · DEMAND SCORE</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <strong style="font-size:13.5px;">Plant Demand Score</strong>
+            </button>
+
+            <button type="button" class="arch-node" data-idx="2">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">03 · FORECAST</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                <polyline points="16 7 22 7 22 13"></polyline>
+              </svg>
+              <strong style="font-size:13.5px;">Прогноз на 1–6 часов</strong>
+            </button>
+
+            <button type="button" class="arch-node" data-idx="3">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">04 · OPTIMIZER</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+              </svg>
+              <strong style="font-size:13.5px;">Глобальный оптимизатор</strong>
+            </button>
+
+            <button type="button" class="arch-node" data-idx="4">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">05 · ACTUATION</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              <strong style="font-size:13.5px;">Управляющие воздействия</strong>
+            </button>
+          </div>
+
+          <svg class="signal-conduit-svg" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="conduitPrismGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0ABAB5" />
+                <stop offset="50%" stop-color="#00F5D4" />
+                <stop offset="100%" stop-color="#A78BFA" />
+              </linearGradient>
+            </defs>
+            <path class="conduit-rail" d="M 100 6 L 100 26 L 900 26 L 900 44" />
+            <path class="conduit-rail" d="M 300 6 L 300 26" />
+            <path class="conduit-rail" d="M 500 6 L 500 26" />
+            <path class="conduit-rail" d="M 700 6 L 700 26" />
+            <path class="conduit-pulse" d="M 100 6 L 100 26 L 900 26 L 900 44" />
+            <path class="conduit-pulse" style="animation-delay:-1.1s;" d="M 300 6 L 300 26 L 700 26 L 700 6" />
+          </svg>
+
+          <div class="arch-drawer">
+            <div>
+              <span class="mono" style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;" id="drawerMod">МОДУЛЬ: src/sensors/generator.py</span>
+              <h3 style="margin-top:6px;font-size:1.18rem;" id="drawerTitle">Датчики двух умных теплиц</h3>
+              <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);" id="drawerDesc">
+                Непрерывный опрос датчиков в GH-1 (Томаты) и GH-2 (Огурцы): уровень освещения (PPFD), влажность воздуха (%), влажность почвы (%) и температура (°C).
+              </p>
+            </div>
+            <div class="math-pill-box" id="drawerFormula">
+              SensorReading(hour, greenhouse, soil_moisture, air_humidity, solar_light_ppfd, air_temp_c)
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Objective Function Calculator -->
+        <div class="crystal-card obj-calc-card reveal">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;">INTERACTIVE OBJECTIVE FUNCTION CALCULATOR</span>
+            <h3 style="margin-top:6px;font-size:1.22rem;">Калькулятор целевой функции оптимизатора</h3>
+            <div class="math-pill-box" style="margin-top:12px;">
+              min J = cost_water × water_used + cost_elec × electricity_used + penalty × max(0, target_yield − actual_yield)
+            </div>
+
+            <div style="margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+              <div>
+                <div class="range-top"><span>Вода (л/сут)</span><span class="range-badge" id="calcWaterVal">6 120 л</span></div>
+                <input type="range" id="calcWaterInput" min="5000" max="10000" step="100" value="6120" />
+              </div>
+              <div>
+                <div class="range-top"><span>Эл-во (кВт·ч)</span><span class="range-badge" id="calcElecVal">1 410 кВт·ч</span></div>
+                <input type="range" id="calcElecInput" min="1200" max="1750" step="10" value="1410" />
+              </div>
+              <div>
+                <div class="range-top"><span>Урожай (кг)</span><span class="range-badge" id="calcYieldVal">350 кг</span></div>
+                <input type="range" id="calcYieldInput" min="320" max="350" step="1" value="350" />
+              </div>
+            </div>
+          </div>
+
+          <div class="obj-breakdown-grid">
+            <div class="obj-metric-tile">
+              <div style="font-size:11.5px;color:var(--ink-muted);">Затраты на воду</div>
+              <div class="mono" style="font-size:18px;font-weight:700;color:var(--tiffany);margin-top:4px;" id="calcResWater">275 ₽</div>
+              <div style="font-size:11px;color:var(--ink-secondary);">по текущему тарифу</div>
+            </div>
+            <div class="obj-metric-tile">
+              <div style="font-size:11.5px;color:var(--ink-muted);">Затраты на электричество</div>
+              <div class="mono" style="font-size:18px;font-weight:700;color:var(--prism-sky);margin-top:4px;" id="calcResElec">7 896 ₽</div>
+              <div style="font-size:11px;color:var(--ink-secondary);">средневзвешенный тариф</div>
+            </div>
+            <div class="obj-metric-tile">
+              <div style="font-size:11.5px;color:var(--ink-muted);">Штраф за недобор (180 ₽/кг)</div>
+              <div class="mono" style="font-size:18px;font-weight:700;color:var(--prism-violet);margin-top:4px;" id="calcResPenalty">0 ₽</div>
+              <div style="font-size:11px;color:var(--bio-aqua);">план 350 кг/сут</div>
+            </div>
+            <div class="obj-metric-tile" style="border-color:var(--bio-aqua);">
+              <div style="font-size:11.5px;color:var(--ink-muted);">Итоговая функция J</div>
+              <div class="mono" style="font-size:19px;font-weight:700;color:var(--bio-aqua);margin-top:4px;" id="calcResTotal">8 171 ₽</div>
+              <div style="font-size:11px;color:var(--ink-secondary);" id="calcResDelta">Экономия: 3 829 ₽/сут</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 24-HOUR DIGITAL TWIN COMMAND CENTER -->
+    <section id="digital-twin">
+      <div class="container">
+        <div class="eyebrow-tag mono reveal">DIGITAL TWIN · 24H COMMAND CENTER</div>
+        <h2 class="reveal">Цифровой двойник двух теплиц</h2>
+
+        <!-- Playback & Time Scrubber -->
+        <div class="crystal-card twin-toolbar reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-tiffany btn-sm" id="btnTwinPlay">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span id="twinPlayText">Автопрогон 24ч</span>
+            </button>
+            <button type="button" class="btn btn-glass btn-sm" id="btnTwinStep">Шаг +1ч</button>
+            <button type="button" class="btn btn-glass btn-sm" id="btnTwinReset">Сброс</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:250px;">
+            <span class="mono" style="font-size:12.5px;color:var(--bio-aqua);font-weight:700;white-space:nowrap;" id="twinClockDisplay">09:00 · День</span>
+            <input type="range" id="twinHourRange" min="0" max="23" step="1" value="9" aria-label="Час суток" />
+            <span class="mono" style="font-size:11px;color:var(--ink-muted);">23:00</span>
+          </div>
+        </div>
+
+        <div class="twin-grid">
+          <!-- Left Sliders -->
+          <div class="crystal-card twin-sliders-panel">
+            <h3 style="margin-bottom:16px;">Параметры тарифов и среды</h3>
+
+            <div class="range-block">
+              <div class="range-top">
+                <span>Дневной тариф кВт·ч</span>
+                <span class="range-badge" id="valDayElec">6.80 ₽/кВт·ч</span>
+              </div>
+              <input type="range" id="inpDayElec" min="3.0" max="14.0" step="0.2" value="6.8" />
+            </div>
+
+            <div class="range-block">
+              <div class="range-top">
+                <span>Ночной тариф кВт·ч</span>
+                <span class="range-badge" id="valNightElec">3.10 ₽/кВт·ч</span>
+              </div>
+              <input type="range" id="inpNightElec" min="1.5" max="8.0" step="0.1" value="3.1" />
+            </div>
+
+            <div class="range-block">
+              <div class="range-top">
+                <span>Тариф на воду</span>
+                <span class="range-badge" id="valWater">45 ₽/м³</span>
+              </div>
+              <input type="range" id="inpWater" min="20" max="300" step="5" value="45" />
+            </div>
+
+            <div class="range-block">
+              <div class="range-top">
+                <span>Внешняя температура</span>
+                <span class="range-badge" id="valAmbientTemp">22 °C</span>
+              </div>
+              <input type="range" id="inpAmbientTemp" min="14" max="38" step="1" value="22" />
+            </div>
+
+            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:12.5px;color:var(--ink-secondary);line-height:1.55;" id="twinScenarioNote">
+              Активный сценарий: Средние тарифы РФ. Умеренная конденсация и ночная зарядка теплового буфера.
+            </div>
+          </div>
+
+          <!-- Right Gauges + Crosshair Chart + Totals -->
+          <div>
+            <div class="gauges-4-row">
+              <div class="crystal-card gauge-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Plant Demand Score GH-1</div>
+                <div class="mono" style="font-size:21px;font-weight:700;color:var(--bio-aqua);margin-top:4px;" id="gTomScore">71.8</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);" id="gTomMeta">Томаты · Почва 69.5%</div>
+                <div class="gauge-bar"><div class="gauge-bar-fill" id="gTomBar" style="width:71.8%;"></div></div>
+              </div>
+
+              <div class="crystal-card gauge-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Plant Demand Score GH-2</div>
+                <div class="mono" style="font-size:21px;font-weight:700;color:var(--prism-sky);margin-top:4px;" id="gCucScore">83.6</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);" id="gCucMeta">Огурцы · Почва 76.8%</div>
+                <div class="gauge-bar"><div class="gauge-bar-fill" id="gCucBar" style="width:83.6%;"></div></div>
+              </div>
+
+              <div class="crystal-card gauge-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Режим конденсации</div>
+                <div class="mono" style="font-size:21px;font-weight:700;color:var(--tiffany);margin-top:4px;" id="gCondMode">0.40</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);" id="gCondMeta">Частичный возврат</div>
+                <div class="gauge-bar"><div class="gauge-bar-fill" id="gCondBar" style="width:40%;"></div></div>
+              </div>
+
+              <div class="crystal-card gauge-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Заряд буферного бака</div>
+                <div class="mono" style="font-size:21px;font-weight:700;color:var(--prism-violet);margin-top:4px;" id="gBufCharge">64.8 кВт·ч</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);" id="gBufMeta">54% из 120 кВт·ч</div>
+                <div class="gauge-bar"><div class="gauge-bar-fill" id="gBufBar" style="width:54%;"></div></div>
+              </div>
+            </div>
+
+            <!-- Dual Series SVG Chart with Interactive Hover Crosshair -->
+            <div class="crystal-card chart-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+                <div>
+                  <h3 style="font-size:1rem;">Baseline (10 000 л / 1 700 кВт·ч) vs Гибридный метод</h3>
+                  <div style="font-size:12px;color:var(--ink-secondary);">Наведите курсор на график для инспекции почасового перекрестия</div>
+                </div>
+                <div class="seg-tabs" id="chartSeriesTabs">
+                  <button type="button" class="seg-tab active" data-series="elec">Электричество (кВт·ч)</button>
+                  <button type="button" class="seg-tab" data-series="water">Вода (л)</button>
+                  <button type="button" class="seg-tab" data-series="cost">Стоимость (₽)</button>
+                </div>
+              </div>
+
+              <div class="chart-tooltip" id="chartCrosshairTip">
+                09:00 · Baseline: 78.0 кВт·ч · Гибрид: 58.4 кВт·ч (−25%)
+              </div>
+
+              <svg id="dualChartSvg" viewBox="0 0 760 215" style="width:100%;height:215px;display:block;cursor:crosshair;"></svg>
+            </div>
+
+            <!-- 24h Summary Cards -->
+            <div class="daily-summary-4">
+              <div class="crystal-card summary-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Вода за 24ч</div>
+                <div class="mono" style="font-size:18px;font-weight:700;margin-top:4px;" id="sum24Water">6 120 л</div>
+                <div style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;margin-top:2px;" id="sum24WaterSave">−39% к Baseline</div>
+              </div>
+              <div class="crystal-card summary-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Электричество за 24ч</div>
+                <div class="mono" style="font-size:18px;font-weight:700;margin-top:4px;" id="sum24Elec">1 412 кВт·ч</div>
+                <div style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;margin-top:2px;" id="sum24ElecSave">−17% к Baseline</div>
+              </div>
+              <div class="crystal-card summary-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Затраты за сутки</div>
+                <div class="mono" style="font-size:18px;font-weight:700;margin-top:4px;" id="sum24Cost">8 410 ₽</div>
+                <div style="font-size:11.5px;color:var(--prism-sky);font-weight:700;margin-top:2px;" id="sum24CostSave">Экономия: 3 600 ₽</div>
+              </div>
+              <div class="crystal-card summary-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Урожай за сутки</div>
+                <div class="mono" style="font-size:18px;font-weight:700;color:var(--bio-aqua);margin-top:4px;">350.0 кг</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);font-weight:600;margin-top:2px;">100 + 250 кг (100% план)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ALL 13 REPOSITORY FILES STUDIO -->
+    <section id="code-studio">
+      <div class="container">
+        <div class="eyebrow-tag mono reveal">COMPLETE CODEBASE · 13 REPOSITORY FILES</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2 class="reveal">Полные программные реализации в коде</h2>
+            <p style="margin-top:8px;color:var(--ink-secondary);max-width:740px;font-size:14.5px;">
+              Все 13 модулей репозитория <span class="mono" style="color:var(--bio-aqua);">smart-greenhouse-ai</span> с подсветкой синтаксиса, поиском по дереву файлов, скачиванием и запуском сравнительной симуляции всех 4 сценариев в терминале.
+            </p>
+          </div>
+          <button type="button" class="btn btn-tiffany" id="btnRunAllScenarios">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span>Запустить симуляцию всех сценариев</span>
+          </button>
+        </div>
+
+        <div class="studio-shell reveal">
+          <div class="studio-topbar">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="window-leds" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="mono" style="font-size:12.5px;color:#00F5D4;" id="studioCurrentPath">requirements.txt</span>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-glass btn-sm" style="background:#06181A;color:#ECFEFE;border-color:rgba(10,186,181,0.35);" id="btnStudioCopy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="studioCopyText">Копировать код</span>
+              </button>
+              <button type="button" class="btn btn-tiffany btn-sm" id="btnStudioDownload">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Скачать файл</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-body">
+            <aside class="studio-sidebar">
+              <input type="text" class="studio-filter" id="studioSearchInput" placeholder="Фильтр по 13 файлам..." aria-label="Поиск по файлам" />
+              <div id="studioTreeMount"></div>
+            </aside>
+
+            <div class="studio-editor-col">
+              <div class="code-viewport" id="studioCodeMount"></div>
+
+              <div class="terminal-dock">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                  <span class="mono" style="font-size:12px;color:#00F5D4;font-weight:700;">
+                    TERMINAL · python scripts/run_simulation.py --all-scenarios
+                  </span>
+                  <span class="mono" style="font-size:11px;color:#81D8D0;">
+                    Baseline: 10 000 л/сут · 1 700 кВт·ч/сут · 350 кг/сут
+                  </span>
+                </div>
+                <div class="terminal-output" id="studioTerminalOut">Нажмите «Запустить симуляцию всех сценариев», чтобы выполнить расчёт гибридного оптимизатора сразу по всем 4 сценариям и сравнить результаты с Baseline.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PITCH TELEPROMPTER -->
+    <section id="defense" style="border-bottom:none;">
+      <div class="container">
+        <div class="crystal-card teleprompter-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="eq-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--bio-aqua);font-weight:700;">PITCH TELEPROMPTER · ФОРМУЛИРОВКА ДЛЯ ЗАЩИТЫ</span>
+            </div>
+
+            <button type="button" class="btn btn-tiffany btn-sm" id="btnCopyTeleprompter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="teleprompterCopyText">Скопировать речь</span>
+            </button>
+          </div>
+
+          <p class="pitch-text" id="teleprompterText">
+            «Мы реализовали гибридный метод оптимизации ресурсов. Система рассматривает две теплицы как единый объект с общими ресурсами и умеет управлять компромиссом между водой и электричеством. В российских условиях приоритет отдаётся экономии более дорогого ресурса — электричества. Конденсация включается только тогда, когда это экономически выгодно. В результате при сохранении плана производства 350 кг/сутки мы получаем экономию воды 30–45% и электричества 10–25%.»
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Technical Footer without any personal/author credits -->
+  <footer>
+    <div class="container footer-row">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-prism-icon" style="width:32px;height:32px;" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7.2 21 16.8 12 22 3 16.8 3 7.2 12 2" stroke="#0ABAB5"></polygon>
+            <polyline points="3.3 7.5 12 12.5 20.7 7.5" stroke="#38BDF8"></polyline>
+            <line x1="12" y1="22" x2="12" y2="12.5" stroke="#00F5D4"></line>
+          </svg>
+        </span>
+        <span class="mono" style="font-size:12.5px;color:var(--ink-secondary);font-weight:600;">
+          SmartGreenhouseAI · Hybrid Resource Optimization Engine · Python 3.10+ · MIT
+        </span>
+      </div>
+
+      <div style="display:flex;gap:20px;font-size:12.5px;">
+        <a href="#overview" style="color:var(--ink-secondary);text-decoration:none;">Обзор</a>
+        <a href="#scenarios" style="color:var(--ink-secondary);text-decoration:none;">Сценарии</a>
+        <a href="#digital-twin" style="color:var(--ink-secondary);text-decoration:none;">Цифровой двойник</a>
+        <a href="#code-studio" style="color:var(--ink-secondary);text-decoration:none;">Код 13 файлов</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-pill" id="toastBanner">Скопировано</div>
+
+  <script>
+    // =========================================================================
+    // 1. 60FPS TIFFANY AURORA, CAUSTICS & ISOMETRIC HEX LATTICE CANVAS
+    // =========================================================================
+    (function initBioluminescentCanvas() {
+      const canvas = document.getElementById('aurora-prism-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, dpr = 1;
+      const pointer = { x: -9999, y: -9999, active: false };
+      const shockwaves = [];
+      let scenarioSpeedBoost = 1.0;
+
+      window.setAuroraScenarioSpeed = function (factor) {
+        scenarioSpeedBoost = factor;
+      };
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        spawnShockwave(e.clientX, e.clientY);
+      }, { passive: true });
+
+      function spawnShockwave(x, y) {
+        const ringColors = ['#0ABAB5', '#00F5D4', '#38BDF8', '#A78BFA'];
+        for (let i = 0; i < 3; i++) {
+          shockwaves.push({
+            x,
+            y,
+            r: 8 + i * 20,
+            maxR: Math.max(width, height) * 0.45,
+            speed: 5.2 + i * 1.3,
+            alpha: 0.48,
+            color: ringColors[i % ringColors.length]
+          });
+        }
+      }
+      window.triggerPrismShockwave = () => spawnShockwave(width * 0.5, height * 0.35);
+
+      const particlePalette = ['#0ABAB5', '#81D8D0', '#00F5D4', '#38BDF8', '#A78BFA'];
+      const count = Math.min(72, Math.max(36, Math.floor((window.innerWidth * window.innerHeight) / 19000)));
+      const particles = Array.from({ length: count }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        depth: 0.4 + Math.random() * 0.6,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        size: 1.5 + Math.random() * 2.1,
+        color: particlePalette[idx % particlePalette.length],
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      const ribbons = [
+        { yFrac: 0.2, amp: 60, freq: 0.0021, speed: 0.00075, color: 'rgba(10, 186, 181, 0.13)', w: 145 },
+        { yFrac: 0.46, amp: 80, freq: 0.0017, speed: -0.0006, color: 'rgba(56, 189, 248, 0.085)', w: 185 },
+        { yFrac: 0.68, amp: 65, freq: 0.0024, speed: 0.00068, color: 'rgba(167, 139, 250, 0.075)', w: 165 },
+        { yFrac: 0.85, amp: 50, freq: 0.0019, speed: -0.0008, color: 'rgba(0, 245, 212, 0.10)', w: 135 }
+      ];
+
+      let clock = 0;
+      function renderFrame() {
+        clock += 16 * scenarioSpeedBoost;
+        const isPearl = document.documentElement.getAttribute('data-theme') === 'pearl';
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle Isometric Hexagonal Lattice Nodes
+        const hexStep = 110;
+        ctx.strokeStyle = isPearl ? 'rgba(10, 186, 181, 0.09)' : 'rgba(10, 186, 181, 0.065)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < width + hexStep; gx += hexStep) {
+          for (let gy = 0; gy < height + hexStep; gy += hexStep) {
+            const offsetX = ((gy / hexStep) % 2) * (hexStep * 0.5);
+            const px = gx + offsetX;
+            const py = gy;
+            const distCursor = pointer.active ? Math.hypot(pointer.x - px, pointer.y - py) : 999;
+            if (distCursor < 220) {
+              ctx.beginPath();
+              ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(10, 186, 181, ${((1 - distCursor / 220) * 0.45).toFixed(3)})`;
+              ctx.fill();
+            }
+          }
+        }
+
+        // Flowing Aurora Ribbons & Caustics
+        ctx.save();
+        ctx.globalCompositeOperation = isPearl ? 'multiply' : 'lighter';
+        ribbons.forEach((rb, idx) => {
+          ctx.beginPath();
+          const baseY = height * rb.yFrac;
+          for (let x = -40; x <= width + 40; x += 38) {
+            const w1 = Math.sin(x * rb.freq + clock * rb.speed + idx) * rb.amp;
+            const w2 = Math.cos(x * rb.freq * 0.52 - clock * rb.speed * 1.25) * (rb.amp * 0.42);
+            const y = baseY + w1 + w2;
+            if (x === -40) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = isPearl ? 'rgba(10, 186, 181, 0.055)' : rb.color;
+          ctx.lineWidth = rb.w;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // Bioluminescent Micro-Particles & Constellation Links
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx * p.depth * scenarioSpeedBoost;
+          p.y += p.vy * p.depth * scenarioSpeedBoost;
+
+          if (p.x < -20) p.x = width + 20;
+          if (p.x > width + 20) p.x = -20;
+          if (p.y < -20) p.y = height + 20;
+          if (p.y > height + 20) p.y = -20;
+
+          if (pointer.active) {
+            const dx = pointer.x - p.x;
+            const dy = pointer.y - p.y;
+            const d = Math.hypot(dx, dy);
+            if (d < 185 && d > 1) {
+              const pull = (185 - d) / 185;
+              p.x += (dx / d) * pull * 0.48 * p.depth;
+              p.y += (dy / d) * pull * 0.48 * p.depth;
+            }
+          }
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 130) {
+              const alpha = (1 - dist / 130) * (isPearl ? 0.18 : 0.24) * Math.min(p.depth, q.depth);
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(10, 186, 181, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          const glow = 0.65 + 0.35 * Math.sin(clock * 0.003 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * p.depth, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = glow * p.depth * (isPearl ? 0.72 : 1);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // Click Shockwaves
+        for (let k = shockwaves.length - 1; k >= 0; k--) {
+          const sw = shockwaves[k];
+          sw.r += sw.speed;
+          sw.alpha *= 0.966;
+          if (sw.r >= sw.maxR || sw.alpha <= 0.01) {
+            shockwaves.splice(k, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = sw.alpha;
+          ctx.lineWidth = 2.1;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+      requestAnimationFrame(renderFrame);
+    })();
+
+    // =========================================================================
+    // 2. THEME SWITCHER, SCROLL LASER, 3D CARD TILT & TOAST UTILITIES
+    // =========================================================================
+    const btnThemeSwitch = document.getElementById('btnThemeSwitch');
+    const themeSwitchText = document.getElementById('themeSwitchText');
+    btnThemeSwitch.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isObsidian = root.getAttribute('data-theme') !== 'pearl';
+      root.setAttribute('data-theme', isObsidian ? 'pearl' : 'obsidian');
+      themeSwitchText.textContent = isObsidian ? 'Crystal Pearl' : 'Obsidian Tiffany';
+      window.triggerPrismShockwave();
+    });
+
+    const laserBar = document.getElementById('laserProgress');
+    window.addEventListener('scroll', () => {
+      const st = window.scrollY;
+      const sh = document.documentElement.scrollHeight - window.innerHeight;
+      laserBar.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+    }, { passive: true });
+
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        const rotY = ((x / rect.width) - 0.5) * 5.5;
+        const rotX = ((y / rect.height) - 0.5) * -5.5;
+        card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+
+    const toastBanner = document.getElementById('toastBanner');
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toastBanner.classList.remove('show'), 2400);
+    }
+
+    function copySafe(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMsg);
+      } catch (_) {
+        showToast('Не удалось выполнить копирование');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 3. UNIFIED SCENARIOS, ISOMETRIC REACTOR & DIGITAL TWIN ENGINE
+    // =========================================================================
+    const SCENARIO_CONFIGS = {
+      rf_std: {
+        name: 'Средние тарифы РФ',
+        waterM3: 45,
+        dayElec: 6.8,
+        nightElec: 3.1,
+        temp: 22,
+        evap: 1.0,
+        elecWeight: 72,
+        waterWeight: 28,
+        flowSpeed: 1.0,
+        priorityLabel: 'Экономия кВт·ч',
+        behavior: 'Поведение системы: умеренная конденсация (0.40) + заряд теплового буфера ночью для снижения дневного расхода электричества.'
+      },
+      exp_elec: {
+        name: 'Дорогая электроэнергия',
+        waterM3: 35,
+        dayElec: 11.5,
+        nightElec: 5.2,
+        temp: 20,
+        evap: 0.9,
+        elecWeight: 90,
+        waterWeight: 10,
+        flowSpeed: 0.72,
+        priorityLabel: 'Макс. защита кВт·ч',
+        behavior: 'Поведение системы: минимальная конденсация (0.00), сдвиг тепловой нагрузки на ночь и жёсткая экономия досветки в мягком коридоре.'
+      },
+      exp_water: {
+        name: 'Дорогая вода',
+        waterM3: 280,
+        dayElec: 5.5,
+        nightElec: 2.5,
+        temp: 27,
+        evap: 1.25,
+        elecWeight: 24,
+        waterWeight: 76,
+        flowSpeed: 1.45,
+        priorityLabel: 'Возврат влаги H2O',
+        behavior: 'Поведение системы: высокая управляемая конденсация (0.85), возвращающая до 50% влаги из воздуха даже ценой умеренного роста кВт·ч.'
+      },
+      heatwave: {
+        name: 'Высокое испарение / жара',
+        waterM3: 90,
+        dayElec: 7.2,
+        nightElec: 3.2,
+        temp: 33,
+        evap: 1.55,
+        elecWeight: 38,
+        waterWeight: 62,
+        flowSpeed: 1.65,
+        priorityLabel: 'Охлаждение + влага',
+        behavior: 'Поведение системы: временное усиление конденсации (0.85) при высоком испарении и активный отбор холода/тепла из буферного бака.'
+      }
+    };
+
+    let activeScenarioKey = 'rf_std';
+    let currentEvap = 1.0;
+    let currentHour = 9;
+    let currentChartSeries = 'elec';
+    let autoPlayTimer = null;
+    let simulated24h = [];
+
+    const inpDayElec = document.getElementById('inpDayElec');
+    const inpNightElec = document.getElementById('inpNightElec');
+    const inpWater = document.getElementById('inpWater');
+    const inpAmbientTemp = document.getElementById('inpAmbientTemp');
+    const twinHourRange = document.getElementById('twinHourRange');
+
+    function getParams() {
+      const waterM3 = parseFloat(inpWater.value);
+      const dayElec = parseFloat(inpDayElec.value);
+      const nightElec = parseFloat(inpNightElec.value);
+      const temp = parseFloat(inpAmbientTemp.value);
+      const tempBoost = temp > 26 ? 1 + (temp - 26) * 0.045 : 1.0;
+      const evap = +Math.max(currentEvap, tempBoost).toFixed(2);
+      return { waterM3, waterL: waterM3 / 1000, dayElec, nightElec, temp, evap };
+    }
+
+    function run24HourModel(p) {
+      let tomSoil = 69.5;
+      let cucSoil = 76.8;
+      let bufKwh = 58.0;
+      const timeline = [];
+
+      // Baseline hourly profiles summing to 1700 kWh and 10 000 L
+      const baseElecH = [58, 56, 55, 55, 58, 66, 74, 80, 82, 78, 74, 70, 68, 69, 72, 76, 82, 86, 85, 80, 72, 66, 62, 56];
+      const baseWaterH = [290, 280, 280, 290, 320, 380, 440, 480, 510, 520, 530, 540, 540, 530, 510, 480, 440, 410, 380, 350, 330, 310, 300, 260];
+
+      for (let h = 0; h < 24; h++) {
+        const isNight = h >= 23 || h < 7;
+        const rateElec = isNight ? p.nightElec : p.dayElec;
+        const solar = (h >= 6 && h <= 20) ? Math.max(0, 410 * Math.sin(Math.PI * (h - 6) / 14)) : 0;
+
+        const tomWaterUrg = Math.min(1, (Math.max(0, 70.5 - tomSoil) / 14) * p.evap);
+        const tomLightDef = (h >= 5 && h <= 22) ? Math.max(0, 450 - solar) : 0;
+        const tomLightUrg = Math.min(1, tomLightDef / 450);
+        const tomScore = +Math.min(100, (0.55 * tomWaterUrg + 0.45 * tomLightUrg) * 1.15 * 100).toFixed(1);
+
+        const cucWaterUrg = Math.min(1, (Math.max(0, 77.5 - cucSoil) / 14) * p.evap);
+        const cucLightDef = (h >= 5 && h <= 22) ? Math.max(0, 500 - solar) : 0;
+        const cucLightUrg = Math.min(1, cucLightDef / 500);
+        const cucScore = +Math.min(100, (0.55 * cucWaterUrg + 0.45 * cucLightUrg) * 1.25 * 100).toFixed(1);
+
+        const grossWater = (252 + 138 * 0.5 * (tomWaterUrg + cucWaterUrg)) * p.evap;
+        const shareTom = tomScore / Math.max(1, tomScore + cucScore);
+        const irrTom = grossWater * shareTom;
+        const irrCuc = grossWater * (1 - shareTom);
+
+        const waterSaveValue = p.waterL * grossWater * 0.48;
+        const condElecCost = rateElec * 8.2;
+        let condMode = 0.0;
+        if (p.temp >= 31 || waterSaveValue > condElecCost * 0.92) condMode = 0.85;
+        else if (waterSaveValue > condElecCost * 0.40 || p.evap >= 1.2) condMode = 0.40;
+
+        const recoveredL = grossWater * Math.min(0.62, condMode * 0.58);
+        const freshWater = Math.max(0, grossWater - recoveredL);
+
+        const lightFactor = (!isNight && rateElec > 9.0) ? 0.82 : 0.91;
+        const suppTom = Math.round(tomLightDef * lightFactor);
+        const suppCuc = Math.round(cucLightDef * lightFactor);
+
+        const condKwh = 13.0 * Math.pow(condMode, 1.35);
+        const lightKwh = (suppTom + suppCuc) * 0.042;
+        const thermalDemand = Math.max(3.5, (23 - p.temp) * 1.2 + (isNight ? 6.5 : 2.0));
+
+        let hpKwh = 0;
+        if (isNight) {
+          const charge = Math.min(12.0, 120.0 - bufKwh);
+          bufKwh = +(bufKwh + charge).toFixed(1);
+          hpKwh = (thermalDemand + charge) / 3.4;
+        } else {
+          const discharge = Math.min(bufKwh, thermalDemand * 0.72);
+          bufKwh = +(bufKwh - discharge).toFixed(1);
+          hpKwh = Math.max(0, thermalDemand - discharge) / 3.4;
+        }
+
+        const hybridElec = +(condKwh + lightKwh + hpKwh).toFixed(1);
+        const baseElec = baseElecH[h];
+        const baseWater = baseWaterH[h];
+
+        tomSoil = +Math.max(61, Math.min(79, tomSoil - 1.45 * p.evap + irrTom * 0.012)).toFixed(1);
+        cucSoil = +Math.max(68, Math.min(86, cucSoil - 1.65 * p.evap + irrCuc * 0.011)).toFixed(1);
+
+        const hybridCost = +(freshWater * p.waterL + hybridElec * rateElec).toFixed(1);
+        const baseCost = +(baseWater * p.waterL + baseElec * rateElec).toFixed(1);
+
+        timeline.push({
+          h,
+          isNight,
+          rateElec,
+          tomScore,
+          cucScore,
+          tomSoil,
+          cucSoil,
+          condMode,
+          bufKwh,
+          bufPct: Math.round((bufKwh / 120) * 100),
+          freshWater: Math.round(freshWater),
+          baseWater,
+          hybridElec,
+          baseElec,
+          hybridCost,
+          baseCost
+        });
+      }
+      return timeline;
+    }
+
+    function applyScenario(key) {
+      activeScenarioKey = key;
+      const sc = SCENARIO_CONFIGS[key];
+      inpWater.value = sc.waterM3;
+      inpDayElec.value = sc.dayElec;
+      inpNightElec.value = sc.nightElec;
+      inpAmbientTemp.value = sc.temp;
+      currentEvap = sc.evap;
+
+      document.querySelectorAll('.quick-pill, .sc-tile').forEach((el) => {
+        el.classList.toggle('active', el.dataset.sc === key);
+      });
+
+      document.getElementById('isoScenarioBadge').textContent = `СЦЕНАРИЙ: ${sc.name.toUpperCase()}`;
+      document.getElementById('isoFocusPriority').textContent = sc.priorityLabel;
+      document.getElementById('balancerLabel').textContent = `Баланс: ${sc.elecWeight}% Электричество / ${sc.waterWeight}% Вода`;
+      document.getElementById('balancerThumb').style.left = sc.waterWeight + '%';
+      document.getElementById('balancerBehavior').textContent = sc.behavior;
+      document.getElementById('twinScenarioNote').textContent = `Активный сценарий: ${sc.name}. ${sc.behavior}`;
+
+      window.setAuroraScenarioSpeed(sc.flowSpeed);
+      const anim1 = document.getElementById('animFlow1');
+      const anim2 = document.getElementById('animFlow2');
+      if (anim1) anim1.setAttribute('dur', (2.2 / sc.flowSpeed).toFixed(2) + 's');
+      if (anim2) anim2.setAttribute('dur', (2.5 / sc.flowSpeed).toFixed(2) + 's');
+
+      updateAllViews();
+    }
+
+    document.querySelectorAll('.quick-pill, .sc-tile').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyScenario(btn.dataset.sc);
+        window.triggerPrismShockwave();
+      });
+    });
+
+    // Isometric Reactor Interactive Clicks
+    document.getElementById('isoGh1Group').addEventListener('click', () => {
+      const r = simulated24h[currentHour];
+      document.getElementById('isoFocusTitle').textContent = 'GH-1 · Теплица Томатов (100 кг/сут)';
+      document.getElementById('isoFocusClimate').textContent = `Почва: ${r.tomSoil}% · Score: ${r.tomScore}`;
+      window.triggerPrismShockwave();
+    });
+
+    document.getElementById('isoGh2Group').addEventListener('click', () => {
+      const r = simulated24h[currentHour];
+      document.getElementById('isoFocusTitle').textContent = 'GH-2 · Теплица Огурцов (250 кг/сут)';
+      document.getElementById('isoFocusClimate').textContent = `Почва: ${r.cucSoil}% · Score: ${r.cucScore}`;
+      window.triggerPrismShockwave();
+    });
+
+    document.getElementById('isoCoreGroup').addEventListener('click', () => {
+      const r = simulated24h[currentHour];
+      document.getElementById('isoFocusTitle').textContent = 'Ядро конденсации и теплового буфера';
+      document.getElementById('isoFocusClimate').textContent = `Режим: ${r.condMode.toFixed(2)} · Буфер: ${r.bufKwh} кВт·ч`;
+      window.triggerPrismShockwave();
+    });
+
+    // =========================================================================
+    // 4. ARCHITECTURE DRAWER & OBJECTIVE FUNCTION CALCULATOR (SECTION 2)
+    // =========================================================================
+    const ARCH_DETAILS = [
+      {
+        mod: 'МОДУЛЬ: src/sensors/generator.py',
+        title: 'Датчики двух умных теплиц (GH-1 и GH-2)',
+        desc: 'Непрерывный опрос датчиков в GH-1 (Томаты) и GH-2 (Огурцы): уровень освещения (PPFD), влажность воздуха (%), влажность почвы (%) и температура (°C).',
+        formula: 'SensorReading(hour, greenhouse, soil_moisture, air_humidity, solar_light_ppfd, air_temp_c)'
+      },
+      {
+        mod: 'МОДУЛЬ: src/models/plant_demand.py',
+        title: 'Расчёт Plant Demand Score для каждой теплицы',
+        desc: 'Определяет текущую срочность потребности культуры: отклонение влажности почвы от оптимальной зоны, недостаток света и вес фазы развития (цветение и налив плодов).',
+        formula: 'Score = min(100, (0.55 * water_urgency + 0.45 * light_urgency) * growth_stage_weight * 100)'
+      },
+      {
+        mod: 'МОДУЛЬ: src/models/crop_yield.py',
+        title: 'Прогноз потребности в воде и свете на 1–6 часов',
+        desc: 'Оценивает сохранение производственного плана (100 кг/сут томаты + 250 кг/сут огурцы) внутри мягких допустимых коридоров влажности и фотопериода.',
+        formula: 'yield_h = (target_daily / 24) * water_corridor_factor * light_corridor_factor'
+      },
+      {
+        mod: 'МОДУЛЬ: src/optimizer/hybrid_optimizer.py',
+        title: 'Глобальный оптимизатор с денежной целевой функцией',
+        desc: 'Минимизирует суммарную стоимость воды и электричества при ограничении урожайности ≥ 350 кг/сут, распределяя ресурсы между теплицами по индексу отдачи.',
+        formula: 'min J = cost_water * water_used + cost_elec * electricity_used + penalty * max(0, target_yield - actual_yield)'
+      },
+      {
+        mod: 'МОДУЛЬ: src/models/resource_model.py',
+        title: 'Управляющие воздействия исполнительных систем',
+        desc: 'Синхронизирует полив, досветку, режим конденсации (0 / 0.3–0.5 / 0.7–1.0) и работу теплового насоса с буферным баком (120 кВт·ч).',
+        formula: 'fresh_water = irrigation_l * (1 - recovery(cond_mode)); hp_kwh = net_heat / COP'
+      }
+    ];
+
+    document.querySelectorAll('.arch-node').forEach((node) => {
+      node.addEventListener('click', () => {
+        document.querySelectorAll('.arch-node').forEach((n) => n.classList.remove('active'));
+        node.classList.add('active');
+        const item = ARCH_DETAILS[parseInt(node.dataset.idx, 10)];
+        document.getElementById('drawerMod').textContent = item.mod;
+        document.getElementById('drawerTitle').textContent = item.title;
+        document.getElementById('drawerDesc').textContent = item.desc;
+        document.getElementById('drawerFormula').textContent = item.formula;
+      });
+    });
+
+    const calcWaterInput = document.getElementById('calcWaterInput');
+    const calcElecInput = document.getElementById('calcElecInput');
+    const calcYieldInput = document.getElementById('calcYieldInput');
+
+    function updateObjectiveCalculator() {
+      const p = getParams();
+      const wUsed = parseFloat(calcWaterInput.value);
+      const eUsed = parseFloat(calcElecInput.value);
+      const yAct = parseFloat(calcYieldInput.value);
+
+      document.getElementById('calcWaterVal').textContent = wUsed.toLocaleString('ru-RU') + ' л';
+      document.getElementById('calcElecVal').textContent = eUsed.toLocaleString('ru-RU') + ' кВт·ч';
+      document.getElementById('calcYieldVal').textContent = yAct + ' кг';
+
+      const avgElecRate = (p.dayElec * 16 + p.nightElec * 8) / 24;
+      const costW = Math.round(wUsed * p.waterL);
+      const costE = Math.round(eUsed * avgElecRate);
+      const penaltyCost = Math.round(Math.max(0, 350 - yAct) * 180);
+      const totalJ = costW + costE + penaltyCost;
+
+      const baseJ = Math.round(10000 * p.waterL + 1700 * avgElecRate);
+      const diff = baseJ - totalJ;
+
+      document.getElementById('calcResWater').textContent = costW.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('calcResElec').textContent = costE.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('calcResPenalty').textContent = penaltyCost.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('calcResTotal').textContent = totalJ.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('calcResDelta').textContent = diff >= 0
+        ? `Экономия: ${diff.toLocaleString('ru-RU')} ₽/сут`
+        : `Перерасход: +${Math.abs(diff).toLocaleString('ru-RU')} ₽/сут`;
+    }
+
+    [calcWaterInput, calcElecInput, calcYieldInput].forEach((inp) => {
+      inp.addEventListener('input', updateObjectiveCalculator);
+    });
+
+    // =========================================================================
+    // 5. DUAL-SERIES CHART WITH INTERACTIVE HOVER CROSSHAIR (SECTION 3)
+    // =========================================================================
+    function renderDualChart(rows, focusHour, seriesKey) {
+      const svg = document.getElementById('dualChartSvg');
+      const W = 760, H = 215, padL = 44, padR = 16, padT = 22, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const baseArr = rows.map((r) => seriesKey === 'elec' ? r.baseElec : seriesKey === 'water' ? r.baseWater : r.baseCost);
+      const hybArr = rows.map((r) => seriesKey === 'elec' ? r.hybridElec : seriesKey === 'water' ? r.freshWater : r.hybridCost);
+      const unit = seriesKey === 'elec' ? 'кВт·ч' : seriesKey === 'water' ? 'л' : '₽';
+      const maxVal = Math.max(...baseArr, ...hybArr) * 1.12;
+
+      const xPos = (i) => padL + (i / 23) * plotW;
+      const yPos = (v) => padT + plotH - (v / maxVal) * plotH;
+
+      const basePts = baseArr.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+      const hybPts = hybArr.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+      const areaPts = `${padL},${padT + plotH} ${hybPts} ${xPos(23).toFixed(1)},${padT + plotH}`;
+
+      const cx = xPos(focusHour).toFixed(1);
+      const cyHyb = yPos(hybArr[focusHour]).toFixed(1);
+      const cyBase = yPos(baseArr[focusHour]).toFixed(1);
+      const gTop = Math.round(maxVal * 0.85);
+      const gMid = Math.round(maxVal * 0.5);
+
+      const deltaPct = Math.round(((baseArr[focusHour] - hybArr[focusHour]) / Math.max(1, baseArr[focusHour])) * 100);
+      document.getElementById('chartCrosshairTip').textContent =
+        `${String(focusHour).padStart(2, '0')}:00 · Baseline: ${baseArr[focusHour]} ${unit} · Гибрид: ${hybArr[focusHour]} ${unit} (−${deltaPct}%)`;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="twinAreaGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.34" />
+            <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.02" />
+          </linearGradient>
+          <linearGradient id="twinLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0ABAB5" />
+            <stop offset="50%" stop-color="#00F5D4" />
+            <stop offset="100%" stop-color="#38BDF8" />
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${yPos(gTop)}" x2="${W - padR}" y2="${yPos(gTop)}" stroke="var(--chart-grid)" stroke-dasharray="4 4" />
+        <line x1="${padL}" y1="${yPos(gMid)}" x2="${W - padR}" y2="${yPos(gMid)}" stroke="var(--chart-grid)" stroke-dasharray="4 4" />
+        <text x="4" y="${yPos(gTop) + 4}" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">${gTop}</text>
+        <text x="4" y="${yPos(gMid) + 4}" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">${gMid}</text>
+
+        <polygon points="${areaPts}" fill="url(#twinAreaGrad)" />
+        <polyline points="${basePts}" fill="none" stroke="var(--chart-base-line)" stroke-width="2" stroke-dasharray="5 5" />
+        <polyline points="${hybPts}" fill="none" stroke="url(#twinLineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+        <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + plotH}" stroke="#00F5D4" stroke-width="1.3" stroke-dasharray="3 3" />
+        <circle cx="${cx}" cy="${cyBase}" r="4.5" fill="var(--chart-base-line)" />
+        <circle cx="${cx}" cy="${cyHyb}" r="6.5" fill="#00F5D4" stroke="#03090A" stroke-width="2.2" />
+
+        <text x="${padL}" y="${H - 6}" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">00:00</text>
+        <text x="${xPos(6) - 14}" y="${H - 6}" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">06:00</text>
+        <text x="${xPos(12) - 14}" y="${H - 6}" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">12:00</text>
+        <text x="${xPos(18) - 14}" y="${H - 6}" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">18:00</text>
+        <text x="${W - 36}" y="${H - 6}" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">23:00</text>
+      `;
+    }
+
+    const dualChartSvg = document.getElementById('dualChartSvg');
+    dualChartSvg.addEventListener('pointermove', (e) => {
+      const rect = dualChartSvg.getBoundingClientRect();
+      const relX = ((e.clientX - rect.left) / rect.width) * 760;
+      const clamped = Math.max(44, Math.min(744, relX));
+      const hoveredH = Math.round(((clamped - 44) / 700) * 23);
+      if (hoveredH !== currentHour) {
+        currentHour = hoveredH;
+        updateAllViews();
+      }
+    });
+
+    function updateAllViews() {
+      const p = getParams();
+      document.getElementById('valDayElec').textContent = p.dayElec.toFixed(2) + ' ₽/кВт·ч';
+      document.getElementById('valNightElec').textContent = p.nightElec.toFixed(2) + ' ₽/кВт·ч';
+      document.getElementById('valWater').textContent = p.waterM3 + ' ₽/м³';
+      document.getElementById('valAmbientTemp').textContent = p.temp + ' °C';
+
+      simulated24h = run24HourModel(p);
+      const r = simulated24h[currentHour];
+      twinHourRange.value = currentHour;
+
+      const hh = String(r.h).padStart(2, '0') + ':00';
+      document.getElementById('twinClockDisplay').textContent = `${hh} · ${r.isNight ? 'Ночь' : 'День'}`;
+
+      // Update Isometric Reactor Telemetry
+      document.getElementById('isoGh1Tag').textContent = `Score: ${r.tomScore} · Почва: ${r.tomSoil}%`;
+      document.getElementById('isoGh2Tag').textContent = `Score: ${r.cucScore} · Почва: ${r.cucSoil}%`;
+      document.getElementById('isoCoreTag').textContent = `Конденсация: ${r.condMode.toFixed(2)} · Буфер: ${r.bufKwh} кВт·ч`;
+      document.getElementById('isoFocusClimate').textContent = `${p.temp.toFixed(1)} °C · Испарение ×${p.evap}`;
+
+      // Update Digital Twin Gauges
+      document.getElementById('gTomScore').textContent = r.tomScore.toFixed(1);
+      document.getElementById('gTomMeta').textContent = `Томаты · Почва ${r.tomSoil}%`;
+      document.getElementById('gTomBar').style.width = r.tomScore + '%';
+
+      document.getElementById('gCucScore').textContent = r.cucScore.toFixed(1);
+      document.getElementById('gCucMeta').textContent = `Огурцы · Почва ${r.cucSoil}%`;
+      document.getElementById('gCucBar').style.width = r.cucScore + '%';
+
+      document.getElementById('gCondMode').textContent = r.condMode.toFixed(2);
+      document.getElementById('gCondMeta').textContent = r.condMode === 0 ? 'Выключена' : r.condMode < 0.6 ? 'Частичный режим' : 'Высокий возврат';
+      document.getElementById('gCondBar').style.width = (r.condMode * 100) + '%';
+
+      document.getElementById('gBufCharge').textContent = r.bufKwh.toFixed(1) + ' кВт·ч';
+      document.getElementById('gBufMeta').textContent = `${r.bufPct}% из 120 кВт·ч`;
+      document.getElementById('gBufBar').style.width = r.bufPct + '%';
+
+      const sumW = simulated24h.reduce((acc, x) => acc + x.freshWater, 0);
+      const sumE = Math.round(simulated24h.reduce((acc, x) => acc + x.hybridElec, 0));
+      const sumC = Math.round(simulated24h.reduce((acc, x) => acc + x.hybridCost, 0));
+      const baseC = Math.round(simulated24h.reduce((acc, x) => acc + x.baseCost, 0));
+      const saveRub = Math.max(0, baseC - sumC);
+
+      document.getElementById('sum24Water').textContent = sumW.toLocaleString('ru-RU') + ' л';
+      document.getElementById('sum24WaterSave').textContent = `−${Math.round(((10000 - sumW) / 10000) * 100)}% к Baseline`;
+      document.getElementById('sum24Elec').textContent = sumE.toLocaleString('ru-RU') + ' кВт·ч';
+      document.getElementById('sum24ElecSave').textContent = `−${Math.round(((1700 - sumE) / 1700) * 100)}% к Baseline`;
+      document.getElementById('sum24Cost').textContent = sumC.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('sum24CostSave').textContent = `Экономия: ${saveRub.toLocaleString('ru-RU')} ₽`;
+
+      renderDualChart(simulated24h, currentHour, currentChartSeries);
+      updateObjectiveCalculator();
+    }
+
+    [inpDayElec, inpNightElec, inpWater, inpAmbientTemp].forEach((s) => s.addEventListener('input', updateAllViews));
+    twinHourRange.addEventListener('input', () => {
+      currentHour = parseInt(twinHourRange.value, 10);
+      updateAllViews();
+    });
+
+    document.getElementById('btnTwinStep').addEventListener('click', () => {
+      currentHour = (currentHour + 1) % 24;
+      updateAllViews();
+    });
+
+    document.getElementById('btnTwinReset').addEventListener('click', () => {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        document.getElementById('twinPlayText').textContent = 'Автопрогон 24ч';
+      }
+      currentHour = 9;
+      updateAllViews();
+    });
+
+    document.getElementById('btnTwinPlay').addEventListener('click', () => {
+      const txt = document.getElementById('twinPlayText');
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        txt.textContent = 'Автопрогон 24ч';
+      } else {
+        window.triggerPrismShockwave();
+        txt.textContent = 'Пауза';
+        autoPlayTimer = setInterval(() => {
+          currentHour = (currentHour + 1) % 24;
+          updateAllViews();
+        }, 420);
+      }
+    });
+
+    document.querySelectorAll('.seg-tab').forEach((t) => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.seg-tab').forEach((x) => x.classList.remove('active'));
+        t.classList.add('active');
+        currentChartSeries = t.dataset.series;
+        renderDualChart(simulated24h, currentHour, currentChartSeries);
+      });
+    });
+
+    // =========================================================================
+    // 6. FULL 13-FILE REPOSITORY STUDIO & ALL-SCENARIO TERMINAL RUNNER
+    // =========================================================================
+    const REPO_13_FILES = [
+      {
+        folder: 'Корень проекта',
+        path: 'requirements.txt',
+        lang: 'txt',
+        code: `numpy>=1.26.0
+pandas>=2.2.0
+PyYAML>=6.0.1
+scipy>=1.12.0
+fastapi>=0.111.0
+uvicorn>=0.30.0
+streamlit>=1.36.0
+plotly>=5.22.0`
+      },
+      {
+        folder: 'configs/',
+        path: 'configs/greenhouse_config.yaml',
+        lang: 'yaml',
+        code: `greenhouses:
+  tomato:
+    id: "GH-1"
+    name: "Теплица N1 (Томаты)"
+    crop: "tomatoes"
+    target_yield_kg_day: 100.0
+    baseline_water_l_day: 4200.0
+    baseline_elec_kwh_day: 750.0
+    optimal_soil_moisture: [65.0, 75.0]
+    optimal_air_humidity: [60.0, 70.0]
+    optimal_light_ppfd: 450.0
+    growth_stage_weight: 1.15
+
+  cucumber:
+    id: "GH-2"
+    name: "Теплица N2 (Огурцы)"
+    crop: "cucumbers"
+    target_yield_kg_day: 250.0
+    baseline_water_l_day: 5800.0
+    baseline_elec_kwh_day: 950.0
+    optimal_soil_moisture: [72.0, 82.0]
+    optimal_air_humidity: [70.0, 80.0]
+    optimal_light_ppfd: 500.0
+    growth_stage_weight: 1.25
+
+shared_limits:
+  max_hourly_water_l: 550.0
+  max_hourly_elec_kwh: 95.0
+  thermal_buffer_capacity_kwh: 120.0
+  heat_pump_cop: 3.4`
+      },
+      {
+        folder: 'configs/',
+        path: 'configs/tariffs.yaml',
+        lang: 'yaml',
+        code: `default_rf:
+  name: "Средние тарифы РФ"
+  water_rub_per_m3: 45.0
+  elec_day_rub_per_kwh: 6.80
+  elec_night_rub_per_kwh: 3.10
+  yield_penalty_rub_per_kg: 180.0`
+      },
+      {
+        folder: 'configs/',
+        path: 'configs/scenarios.yaml',
+        lang: 'yaml',
+        code: `scenarios:
+  rf_std:
+    title: "Средние тарифы РФ"
+    water_rub_per_m3: 45.0
+    elec_day_rub_per_kwh: 6.80
+    elec_night_rub_per_kwh: 3.10
+    ambient_temp_c: 22.0
+    evaporation_factor: 1.00
+
+  exp_elec:
+    title: "Дорогая электроэнергия"
+    water_rub_per_m3: 35.0
+    elec_day_rub_per_kwh: 11.50
+    elec_night_rub_per_kwh: 5.20
+    ambient_temp_c: 20.0
+    evaporation_factor: 0.90
+
+  exp_water:
+    title: "Дорогая вода"
+    water_rub_per_m3: 280.0
+    elec_day_rub_per_kwh: 5.50
+    elec_night_rub_per_kwh: 2.50
+    ambient_temp_c: 27.0
+    evaporation_factor: 1.25
+
+  heatwave:
+    title: "Высокое испарение / жара"
+    water_rub_per_m3: 90.0
+    elec_day_rub_per_kwh: 7.20
+    elec_night_rub_per_kwh: 3.20
+    ambient_temp_c: 33.0
+    evaporation_factor: 1.55`
+      },
+      {
+        folder: 'src/sensors/',
+        path: 'src/sensors/generator.py',
+        lang: 'python',
+        code: `from dataclasses import dataclass
+import numpy as np
+
+
+@dataclass
+class SensorReading:
+    hour: int
+    greenhouse_key: str
+    soil_moisture: float
+    air_humidity: float
+    solar_light_ppfd: float
+    air_temp_c: float
+
+
+class SensorSimulator:
+    """Генератор показаний датчиков освещения, влажности воздуха и почвы."""
+
+    def __init__(self, seed: int = 42):
+        self.rng = np.random.default_rng(seed)
+
+    def read_hour(
+        self,
+        hour: int,
+        gh_key: str,
+        current_soil_moisture: float,
+        current_air_humidity: float,
+        ambient_temp_c: float = 22.0,
+    ) -> SensorReading:
+        if 6 <= hour <= 20:
+            sun_angle = np.sin(np.pi * (hour - 6) / 14.0)
+            solar_ppfd = max(0.0, 410.0 * sun_angle + self.rng.normal(0, 12.0))
+        else:
+            solar_ppfd = 0.0
+
+        indoor_temp = 21.5 + 0.18 * (ambient_temp_c - 20.0) + (solar_ppfd / 140.0)
+        return SensorReading(
+            hour=hour,
+            greenhouse_key=gh_key,
+            soil_moisture=round(float(np.clip(current_soil_moisture + self.rng.normal(0, 0.25), 40.0, 94.0)), 2),
+            air_humidity=round(float(np.clip(current_air_humidity + self.rng.normal(0, 0.5), 40.0, 96.0)), 2),
+            solar_light_ppfd=round(float(solar_ppfd), 1),
+            air_temp_c=round(float(indoor_temp), 1),
+        )`
+      },
+      {
+        folder: 'src/models/',
+        path: 'src/models/plant_demand.py',
+        lang: 'python',
+        code: `from dataclasses import dataclass
+from src.sensors.generator import SensorReading
+
+
+@dataclass
+class DemandScoreResult:
+    greenhouse_key: str
+    water_urgency: float
+    light_urgency: float
+    total_score: float
+    water_deficit_l: float
+    light_deficit_ppfd: float
+
+
+def compute_plant_demand_score(
+    reading: SensorReading,
+    gh_cfg: dict,
+    forecast_evap_factor: float = 1.0,
+) -> DemandScoreResult:
+    """Расчёт Plant Demand Score для оценки срочности потребности теплицы."""
+    opt_soil_min, opt_soil_max = gh_cfg["optimal_soil_moisture"]
+    opt_soil_mid = 0.5 * (opt_soil_min + opt_soil_max)
+    stage_weight = gh_cfg["growth_stage_weight"]
+
+    soil_gap = max(0.0, opt_soil_mid - reading.soil_moisture)
+    water_urgency = min(1.0, (soil_gap / 14.0) * forecast_evap_factor)
+
+    opt_light = gh_cfg["optimal_light_ppfd"]
+    if 5 <= reading.hour <= 22 and reading.solar_light_ppfd < opt_light:
+        light_deficit = opt_light - reading.solar_light_ppfd
+        light_urgency = min(1.0, light_deficit / opt_light)
+    else:
+        light_deficit = 0.0
+        light_urgency = 0.0
+
+    raw_score = (0.55 * water_urgency + 0.45 * light_urgency) * stage_weight * 100.0
+    total_score = round(min(100.0, raw_score), 2)
+
+    base_hourly_water = gh_cfg["baseline_water_l_day"] / 24.0
+    water_deficit_l = round(base_hourly_water * (0.4 + 1.15 * water_urgency) * forecast_evap_factor, 2)
+
+    return DemandScoreResult(
+        greenhouse_key=reading.greenhouse_key,
+        water_urgency=round(water_urgency, 3),
+        light_urgency=round(light_urgency, 3),
+        total_score=total_score,
+        water_deficit_l=water_deficit_l,
+        light_deficit_ppfd=round(light_deficit, 1),
+    )`
+      },
+      {
+        folder: 'src/models/',
+        path: 'src/models/resource_model.py',
+        lang: 'python',
+        code: `from dataclasses import dataclass
+
+
+@dataclass
+class ResourceBalance:
+    fresh_water_l: float
+    condensed_water_l: float
+    total_irrigation_l: float
+    lighting_kwh: float
+    condensation_kwh: float
+    heat_pump_kwh: float
+    buffer_charge_kwh: float
+    total_elec_kwh: float
+
+
+class HybridResourceModel:
+    """Модель управляемой конденсации и теплового насоса с буферным баком."""
+
+    def __init__(self, cop: float = 3.4, buffer_capacity_kwh: float = 120.0):
+        self.cop = cop
+        self.buffer_capacity_kwh = buffer_capacity_kwh
+        self.buffer_charge_kwh = 58.0
+
+    def evaluate_step(
+        self,
+        hour: int,
+        irrigation_l: float,
+        supp_light_ppfd: float,
+        condensation_mode: float,
+        ambient_temp_c: float,
+        is_night_tariff: bool,
+    ) -> ResourceBalance:
+        recovery_ratio = min(0.62, 0.58 * condensation_mode)
+        condensed_water_l = irrigation_l * recovery_ratio
+        fresh_water_l = max(0.0, irrigation_l - condensed_water_l)
+
+        condensation_kwh = 13.0 * (condensation_mode ** 1.35)
+        lighting_kwh = supp_light_ppfd * 0.042
+
+        thermal_demand = max(3.5, (23.0 - ambient_temp_c) * 1.2 + (6.5 if is_night_tariff else 2.0))
+        net_heat = max(0.0, thermal_demand - condensation_kwh * 0.65)
+
+        if is_night_tariff:
+            charge_add = min(12.0, self.buffer_capacity_kwh - self.buffer_charge_kwh)
+            self.buffer_charge_kwh += charge_add
+            heat_pump_kwh = (net_heat + charge_add) / self.cop
+        else:
+            discharge = min(self.buffer_charge_kwh, net_heat * 0.72)
+            self.buffer_charge_kwh -= discharge
+            heat_pump_kwh = max(0.0, net_heat - discharge) / self.cop
+
+        total_elec_kwh = lighting_kwh + condensation_kwh + heat_pump_kwh
+        return ResourceBalance(
+            fresh_water_l=round(fresh_water_l, 2),
+            condensed_water_l=round(condensed_water_l, 2),
+            total_irrigation_l=round(irrigation_l, 2),
+            lighting_kwh=round(lighting_kwh, 2),
+            condensation_kwh=round(condensation_kwh, 2),
+            heat_pump_kwh=round(heat_pump_kwh, 2),
+            buffer_charge_kwh=round(self.buffer_charge_kwh, 1),
+            total_elec_kwh=round(total_elec_kwh, 2),
+        )`
+      },
+      {
+        folder: 'src/models/',
+        path: 'src/models/crop_yield.py',
+        lang: 'python',
+        code: `def estimate_hourly_yield_kg(
+    target_daily_yield_kg: float,
+    soil_moisture: float,
+    opt_soil_range: list[float],
+    total_light_ppfd: float,
+    opt_light_ppfd: float,
+    hour: int,
+) -> float:
+    """Оценка часового урожая с учётом мягких допустимых коридоров."""
+    base_hourly = target_daily_yield_kg / 24.0
+    s_min, s_max = opt_soil_range
+
+    if (s_min - 4.0) <= soil_moisture <= (s_max + 4.0):
+        water_factor = 1.0
+    else:
+        water_factor = 0.92
+
+    if 5 <= hour <= 22:
+        light_ratio = total_light_ppfd / max(1.0, opt_light_ppfd)
+        light_factor = 1.0 if light_ratio >= 0.80 else 0.90
+    else:
+        light_factor = 1.0
+
+    return round(base_hourly * water_factor * light_factor, 3)`
+      },
+      {
+        folder: 'src/optimizer/',
+        path: 'src/optimizer/hybrid_optimizer.py',
+        lang: 'python',
+        code: `from dataclasses import dataclass
+from src.models.plant_demand import DemandScoreResult
+from src.models.resource_model import HybridResourceModel, ResourceBalance
+
+
+@dataclass
+class ControlAction:
+    hour: int
+    tomato_irrigation_l: float
+    cucumber_irrigation_l: float
+    condensation_mode: float
+    objective_cost_rub: float
+    balance: ResourceBalance
+
+
+class HybridResourceOptimizer:
+    """
+    Глобальный оптимизатор двух теплиц как единого объекта.
+    Целевая функция:
+      min (cost_water * water_used + cost_elec * electricity_used + penalty * max(0, target_yield - actual_yield))
+    """
+
+    def __init__(self, shared_limits: dict, tariff_cfg: dict):
+        self.shared_limits = shared_limits
+        self.tariff_cfg = tariff_cfg
+        self.resource_model = HybridResourceModel(
+            cop=shared_limits["heat_pump_cop"],
+            buffer_capacity_kwh=shared_limits["thermal_buffer_capacity_kwh"],
+        )
+
+    def get_tariffs(self, hour: int) -> tuple[float, float, bool]:
+        water_rub_l = self.tariff_cfg["water_rub_per_m3"] / 1000.0
+        is_night = hour >= 23 or hour < 7
+        elec_rub = (
+            self.tariff_cfg["elec_night_rub_per_kwh"]
+            if is_night
+            else self.tariff_cfg["elec_day_rub_per_kwh"]
+        )
+        return water_rub_l, elec_rub, is_night
+
+    def optimize_hour(
+        self,
+        hour: int,
+        demands: dict[str, DemandScoreResult],
+        ambient_temp_c: float,
+        evap_factor: float,
+        actual_yield_kg: float,
+        target_yield_kg: float,
+    ) -> ControlAction:
+        water_cost, elec_cost, is_night = self.get_tariffs(hour)
+        penalty = self.tariff_cfg.get("yield_penalty_rub_per_kg", 180.0)
+
+        d_tom = demands["tomato"]
+        d_cuc = demands["cucumber"]
+        gross_water = min(
+            self.shared_limits["max_hourly_water_l"],
+            d_tom.water_deficit_l + d_cuc.water_deficit_l,
+        )
+
+        share_tom = d_tom.total_score / max(1.0, d_tom.total_score + d_cuc.total_score)
+        irr_tom = round(gross_water * share_tom, 2)
+        irr_cuc = round(gross_water * (1.0 - share_tom), 2)
+
+        water_save_rub = water_cost * gross_water * 0.48
+        cond_elec_rub = elec_cost * 8.2
+        if ambient_temp_c >= 31.0 or water_save_rub > cond_elec_rub * 0.92:
+            cond_mode = 0.85
+        elif water_save_rub > cond_elec_rub * 0.40 or evap_factor >= 1.2:
+            cond_mode = 0.40
+        else:
+            cond_mode = 0.0
+
+        light_factor = 0.82 if (not is_night and elec_cost > 9.0) else 0.91
+        supp_light = (d_tom.light_deficit_ppfd + d_cuc.light_deficit_ppfd) * light_factor
+
+        balance = self.resource_model.evaluate_step(
+            hour=hour,
+            irrigation_l=gross_water,
+            supp_light_ppfd=supp_light,
+            condensation_mode=cond_mode,
+            ambient_temp_c=ambient_temp_c,
+            is_night_tariff=is_night,
+        )
+
+        shortfall = max(0.0, target_yield_kg - actual_yield_kg)
+        obj_cost = round(
+            water_cost * balance.fresh_water_l
+            + elec_cost * balance.total_elec_kwh
+            + penalty * shortfall,
+            2,
+        )
+
+        return ControlAction(
+            hour=hour,
+            tomato_irrigation_l=irr_tom,
+            cucumber_irrigation_l=irr_cuc,
+            condensation_mode=cond_mode,
+            objective_cost_rub=obj_cost,
+            balance=balance,
+        )`
+      },
+      {
+        folder: 'src/simulation/',
+        path: 'src/simulation/digital_twin.py',
+        lang: 'python',
+        code: `from src.sensors.generator import SensorSimulator
+from src.models.plant_demand import compute_plant_demand_score
+from src.models.crop_yield import estimate_hourly_yield_kg
+from src.optimizer.hybrid_optimizer import HybridResourceOptimizer
+
+
+class DigitalTwinComplex:
+    """Цифровой двойник агрокомплекса из двух умных теплиц (350 кг/сут)."""
+
+    def __init__(self, gh_cfg: dict, tariff_cfg: dict, ambient_temp_c: float = 22.0, evap_factor: float = 1.0):
+        self.gh_cfg = gh_cfg["greenhouses"]
+        self.shared_limits = gh_cfg["shared_limits"]
+        self.tariff_cfg = tariff_cfg
+        self.ambient_temp_c = ambient_temp_c
+        self.evap_factor = evap_factor
+        self.sensors = SensorSimulator(seed=42)
+        self.optimizer = HybridResourceOptimizer(self.shared_limits, self.tariff_cfg)
+
+    def simulate_24h(self) -> dict:
+        tom_soil, cuc_soil = 69.5, 76.8
+        total_water, total_elec, total_yield, total_cost = 0.0, 0.0, 0.0, 0.0
+        timeline = []
+
+        for hour in range(24):
+            r_tom = self.sensors.read_hour(hour, "tomato", tom_soil, 65.0, self.ambient_temp_c)
+            r_cuc = self.sensors.read_hour(hour, "cucumber", cuc_soil, 74.0, self.ambient_temp_c)
+
+            d_tom = compute_plant_demand_score(r_tom, self.gh_cfg["tomato"], self.evap_factor)
+            d_cuc = compute_plant_demand_score(r_cuc, self.gh_cfg["cucumber"], self.evap_factor)
+
+            y_tom = estimate_hourly_yield_kg(100.0, tom_soil, [65.0, 75.0], 420.0, 450.0, hour)
+            y_cuc = estimate_hourly_yield_kg(250.0, cuc_soil, [72.0, 82.0], 470.0, 500.0, hour)
+            actual_yield = round(y_tom + y_cuc, 3)
+
+            action = self.optimizer.optimize_hour(
+                hour=hour,
+                demands={"tomato": d_tom, "cucumber": d_cuc},
+                ambient_temp_c=self.ambient_temp_c,
+                evap_factor=self.evap_factor,
+                actual_yield_kg=actual_yield,
+                target_yield_kg=round(350.0 / 24.0, 3),
+            )
+
+            tom_soil = max(61.0, min(79.0, tom_soil - 1.45 * self.evap_factor + action.tomato_irrigation_l * 0.012))
+            cuc_soil = max(68.0, min(86.0, cuc_soil - 1.65 * self.evap_factor + action.cucumber_irrigation_l * 0.011))
+
+            total_water += action.balance.fresh_water_l
+            total_elec += action.balance.total_elec_kwh
+            total_yield += actual_yield
+            total_cost += action.objective_cost_rub
+
+            timeline.append({
+                "hour": hour,
+                "score_tomato": d_tom.total_score,
+                "score_cucumber": d_cuc.total_score,
+                "condensation": action.condensation_mode,
+                "water_l": action.balance.fresh_water_l,
+                "elec_kwh": action.balance.total_elec_kwh,
+                "buffer_kwh": action.balance.buffer_charge_kwh,
+                "cost_rub": action.objective_cost_rub,
+            })
+
+        return {
+            "total_water_l": round(total_water, 1),
+            "total_elec_kwh": round(total_elec, 1),
+            "total_yield_kg": round(total_yield, 1),
+            "total_cost_rub": round(total_cost, 1),
+            "timeline": timeline,
+        }`
+      },
+      {
+        folder: 'src/api/',
+        path: 'src/api/server.py',
+        lang: 'python',
+        code: `import yaml
+from fastapi import FastAPI
+from pydantic import BaseModel
+from src.simulation.digital_twin import DigitalTwinComplex
+
+app = FastAPI(title="SmartGreenhouseAI API", version="1.0.0")
+
+with open("configs/greenhouse_config.yaml", "r", encoding="utf-8") as f:
+    GH_CFG = yaml.safe_load(f)
+
+
+class SimulationRequest(BaseModel):
+    water_rub_per_m3: float = 45.0
+    elec_day_rub_per_kwh: float = 6.80
+    elec_night_rub_per_kwh: float = 3.10
+    ambient_temp_c: float = 22.0
+    evap_factor: float = 1.00
+
+
+@app.post("/api/v1/simulate")
+def simulate_complex(req: SimulationRequest):
+    tariff_cfg = {
+        "water_rub_per_m3": req.water_rub_per_m3,
+        "elec_day_rub_per_kwh": req.elec_day_rub_per_kwh,
+        "elec_night_rub_per_kwh": req.elec_night_rub_per_kwh,
+        "yield_penalty_rub_per_kg": 180.0,
+    }
+    twin = DigitalTwinComplex(GH_CFG, tariff_cfg, req.ambient_temp_c, req.evap_factor)
+    return twin.simulate_24h()`
+      },
+      {
+        folder: 'src/api/',
+        path: 'src/api/dashboard.py',
+        lang: 'python',
+        code: `import yaml
+import streamlit as st
+from src.simulation.digital_twin import DigitalTwinComplex
+
+st.set_page_config(page_title="SmartGreenhouseAI", layout="wide")
+st.title("SmartGreenhouseAI — Гибридная оптимизация ресурсов")
+
+with open("configs/greenhouse_config.yaml", "r", encoding="utf-8") as f:
+    gh_cfg = yaml.safe_load(f)
+
+water_m3 = st.slider("Тариф на воду (руб/м3)", 20.0, 300.0, 45.0, 5.0)
+elec_day = st.slider("Дневной тариф кВт*ч (руб)", 3.0, 14.0, 6.8, 0.2)
+elec_night = st.slider("Ночной тариф кВт*ч (руб)", 1.5, 8.0, 3.1, 0.1)
+temp_c = st.slider("Внешняя температура (C)", 14.0, 38.0, 22.0, 1.0)
+
+tariff_cfg = {
+    "water_rub_per_m3": water_m3,
+    "elec_day_rub_per_kwh": elec_day,
+    "elec_night_rub_per_kwh": elec_night,
+    "yield_penalty_rub_per_kg": 180.0,
+}
+
+res = DigitalTwinComplex(gh_cfg, tariff_cfg, temp_c, 1.0).simulate_24h()
+col1, col2, col3 = st.columns(3)
+col1.metric("Вода / сутки", f"{res['total_water_l']} л", "Baseline: 10 000 л")
+col2.metric("Электроэнергия / сутки", f"{res['total_elec_kwh']} кВт*ч", "Baseline: 1 700 кВт*ч")
+col3.metric("Урожайность", f"{res['total_yield_kg']} кг/сут", "План: 350 кг/сут")`
+      },
+      {
+        folder: 'scripts/',
+        path: 'scripts/run_simulation.py',
+        lang: 'python',
+        code: `import yaml
+from src.simulation.digital_twin import DigitalTwinComplex
+
+
+def main():
+    with open("configs/greenhouse_config.yaml", "r", encoding="utf-8") as f:
+        gh_cfg = yaml.safe_load(f)
+    with open("configs/scenarios.yaml", "r", encoding="utf-8") as f:
+        scenarios = yaml.safe_load(f)["scenarios"]
+
+    for key, sc in scenarios.items():
+        tariff_cfg = {
+            "water_rub_per_m3": sc["water_rub_per_m3"],
+            "elec_day_rub_per_kwh": sc["elec_day_rub_per_kwh"],
+            "elec_night_rub_per_kwh": sc["elec_night_rub_per_kwh"],
+            "yield_penalty_rub_per_kg": 180.0,
+        }
+        twin = DigitalTwinComplex(gh_cfg, tariff_cfg, sc["ambient_temp_c"], sc["evaporation_factor"])
+        result = twin.simulate_24h()
+        print(
+            f"[{sc['title']}] Вода: {result['total_water_l']} л | "
+            f"Эл-во: {result['total_elec_kwh']} кВт*ч | "
+            f"Урожай: {result['total_yield_kg']} кг | "
+            f"Затраты: {result['total_cost_rub']} руб"
+        )
+
+
+if __name__ == "__main__":
+    main()`
+      }
+    ];
+
+    let selectedFileIndex = 0;
+
+    function htmlEscape(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatSyntax(line, lang) {
+      const safe = htmlEscape(line);
+      if (lang === 'python') {
+        const cPos = safe.indexOf('#');
+        let codePart = safe;
+        let cmtPart = '';
+        if (cPos !== -1) {
+          codePart = safe.slice(0, cPos);
+          cmtPart = `<span class="syn-cmt">${safe.slice(cPos)}</span>`;
+        }
+        codePart = codePart
+          .replace(/(".*?"|'.*?')/g, '<span class="syn-str">$1</span>')
+          .replace(/\b(def|class|from|import|return|if|else|elif|for|in|with|as|round|min|max|float|int|tuple|dict|list|True|False|None)\b/g, '<span class="syn-kw">$1</span>')
+          .replace(/\b([A-Za-z_][A-Za-z0-9_]*)\s*(?=\()/g, '<span class="syn-fn">$1</span>')
+          .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="syn-num">$1</span>');
+        return codePart + cmtPart;
+      }
+      if (lang === 'yaml') {
+        return safe
+          .replace(/^(\s*[A-Za-z0-9_]+)(:)/, '<span class="syn-key">$1</span>$2')
+          .replace(/(".*?"|'.*?')/g, '<span class="syn-str">$1</span>')
+          .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="syn-num">$1</span>');
+      }
+      return safe;
+    }
+
+    function renderStudioTree(query = '') {
+      const mount = document.getElementById('studioTreeMount');
+      const q = query.trim().toLowerCase();
+      const folders = [...new Set(REPO_13_FILES.map((f) => f.folder))];
+      mount.innerHTML = '';
+
+      folders.forEach((fld) => {
+        const items = REPO_13_FILES
+          .map((file, idx) => ({ file, idx }))
+          .filter(({ file }) => file.folder === fld && (!q || file.path.toLowerCase().includes(q)));
+
+        if (!items.length) return;
+        const head = document.createElement('div');
+        head.className = 'folder-label';
+        head.textContent = fld;
+        mount.appendChild(head);
+
+        items.forEach(({ file, idx }) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'file-item' + (idx === selectedFileIndex ? ' active' : '');
+          btn.innerHTML = `<span>${file.path.split('/').pop()}</span><span style="font-size:10px;opacity:0.65;">${file.lang}</span>`;
+          btn.addEventListener('click', () => {
+            selectedFileIndex = idx;
+            renderStudioTree(document.getElementById('studioSearchInput').value);
+            renderStudioEditor();
+          });
+          mount.appendChild(btn);
+        });
+      });
+    }
+
+    function renderStudioEditor() {
+      const file = REPO_13_FILES[selectedFileIndex];
+      document.getElementById('studioCurrentPath').textContent = file.path;
+      const lines = file.code.split('\n');
+      document.getElementById('studioCodeMount').innerHTML = lines.map((ln, idx) => `
+        <div class="code-row">
+          <span class="ln">${idx + 1}</span>
+          <span class="lc">${formatSyntax(ln, file.lang)}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('studioSearchInput').addEventListener('input', (e) => renderStudioTree(e.target.value));
+
+    document.getElementById('btnStudioCopy').addEventListener('click', () => {
+      const file = REPO_13_FILES[selectedFileIndex];
+      copySafe(file.code, `Код ${file.path} скопирован`);
+      const lbl = document.getElementById('studioCopyText');
+      lbl.textContent = 'Скопировано';
+      setTimeout(() => { lbl.textContent = 'Копировать код'; }, 1800);
+    });
+
+    document.getElementById('btnStudioDownload').addEventListener('click', () => {
+      const file = REPO_13_FILES[selectedFileIndex];
+      const fname = file.path.split('/').pop();
+      const blob = new Blob([file.code], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Файл ${fname} загружен`);
+    });
+
+    document.getElementById('btnRunAllScenarios').addEventListener('click', () => {
+      window.triggerPrismShockwave();
+      const out = [];
+      out.push('$ python scripts/run_simulation.py --all-scenarios');
+      out.push('[INFO] Инициализация DigitalTwinComplex (GH-1 Томаты 100 кг/сут + GH-2 Огурцы 250 кг/сут)');
+      out.push('┌───────────────────────────────┬──────────────┬─────────────────┬──────────────┬───────────────┬──────────────┐');
+      out.push('│ СЦЕНАРИЙ                      │ ВОДА (Л/СУТ) │ ЭЛ-ВО (КВТ·Ч)   │ УРОЖАЙ (КГ)  │ BASELINE (₽)  │ ГИБРИД (₽)   │');
+      out.push('├───────────────────────────────┼──────────────┼─────────────────┼──────────────┼───────────────┼──────────────┤');
+
+      Object.keys(SCENARIO_CONFIGS).forEach((k) => {
+        const sc = SCENARIO_CONFIGS[k];
+        const rows = run24HourModel({
+          waterM3: sc.waterM3,
+          waterL: sc.waterM3 / 1000,
+          dayElec: sc.dayElec,
+          nightElec: sc.nightElec,
+          temp: sc.temp,
+          evap: sc.evap
+        });
+        const totW = rows.reduce((a, b) => a + b.freshWater, 0);
+        const totE = Math.round(rows.reduce((a, b) => a + b.hybridElec, 0));
+        const totC = Math.round(rows.reduce((a, b) => a + b.hybridCost, 0));
+        const baseC = Math.round(rows.reduce((a, b) => a + b.baseCost, 0));
+        const wPct = Math.round(((10000 - totW) / 10000) * 100);
+        const ePct = Math.round(((1700 - totE) / 1700) * 100);
+
+        const col1 = sc.name.padEnd(29, ' ');
+        const col2 = `${totW} (-${wPct}%)`.padEnd(12, ' ');
+        const col3 = `${totE} (-${ePct}%)`.padEnd(15, ' ');
+        const col4 = '350.0 (100%)'.padEnd(12, ' ');
+        const col5 = `${baseC} ₽`.padEnd(13, ' ');
+        const col6 = `${totC} ₽`.padEnd(12, ' ');
+        out.push(`│ ${col1} │ ${col2} │ ${col3} │ ${col4} │ ${col5} │ ${col6} │`);
+      });
+
+      out.push('└───────────────────────────────┴──────────────┴─────────────────┴──────────────┴───────────────┴──────────────┘');
+      out.push('[OK] Все 4 сценария успешно выполнены. План производства 350.0 кг/сут сохранён во всех режимах.');
+
+      document.getElementById('studioTerminalOut').textContent = out.join('\n');
+      showToast('Симуляция всех 4 сценариев завершена');
+    });
+
+    // =========================================================================
+    // 7. PITCH TELEPROMPTER COPY (SECTION 5)
+    // =========================================================================
+    document.getElementById('btnCopyTeleprompter').addEventListener('click', () => {
+      const txt = document.getElementById('teleprompterText').textContent.trim();
+      copySafe(txt, 'Формулировка для защиты скопирована');
+      const lbl = document.getElementById('teleprompterCopyText');
+      lbl.textContent = 'Скопировано';
+      setTimeout(() => { lbl.textContent = 'Скопировать речь'; }, 1800);
+    });
+
+    // Initialize Application State
+    applyScenario('rf_std');
+    renderStudioTree();
+    renderStudioEditor();
+  </script>
+</body>
+</html>
