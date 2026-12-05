@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartGreenhouseAI — Гибридная оптимизация ресурсов умного агрокомплекса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="laser-progress" id="laserProgress"></div>
+  <canvas id="aurora-prism-canvas" aria-hidden="true"></canvas>
+  <div class="caustic-vignette" aria-hidden="true"></div>
+
+  <!-- Floating Glass Capsule Navbar -->
+  <div class="capsule-nav-wrap">
+    <header class="capsule-nav">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="#overview" class="brand-lockup">
+          <span class="brand-prism-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7.2 21 16.8 12 22 3 16.8 3 7.2 12 2" stroke="#0ABAB5"></polygon>
+              <polyline points="3.3 7.5 12 12.5 20.7 7.5" stroke="#38BDF8"></polyline>
+              <line x1="12" y1="22" x2="12" y2="12.5" stroke="#00F5D4"></line>
+            </svg>
+          </span>
+          <span>SmartGreenhouseAI</span>
+        </a>
+        <span class="status-pill mono">
+          <span class="pulse-beacon"></span>
+          2 ТЕПЛИЦЫ · 350 КГ/СУТ
+        </span>
+      </div>
+
+      <nav class="nav-menu" aria-label="Навигация">
+        <a href="#overview">Обзор</a>
+        <a href="#scenarios">Сценарии</a>
+        <a href="#architecture">Архитектура</a>
+        <a href="#digital-twin">Цифровой двойник</a>
+        <a href="#code-studio">Код 13 файлов</a>
+        <a href="#defense">Защита</a>
+      </nav>
+
+      <button type="button" class="theme-switch" id="btnThemeSwitch" aria-label="Переключить тему оформления">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <span id="themeSwitchText">Obsidian Tiffany</span>
+      </button>
+    </header>
+  </div>
+
+  <main>
+    <!-- HERO SECTION: ASYMMETRIC SPATIAL SPLIT -->
+    <section id="overview" style="padding-top:64px;">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div>
+            <div class="eyebrow-tag mono reveal">
+              <span class="pulse-beacon"></span>
+              HYBRID RESOURCE ORCHESTRATION · AI TELEMETRY CORE
+            </div>
+
+            <h1 class="reveal delay-1">
+              <span class="liquid-tiffany-title">SmartGreenhouseAI</span>
+              <span style="display:block;font-size:0.56em;margin-top:8px;line-height:1.25;">
+                Гибридная оптимизация ресурсов умного агрокомплекса
+              </span>
+            </h1>
+
+            <p class="hero-lead reveal delay-2">
+              Две умные теплицы — <strong>Томаты (100 кг/сут)</strong> и <strong>Огурцы (250 кг/сут)</strong> — работают как единая система с общими лимитами воды и мощности. Алгоритм управляет компромиссом «вода ↔ электричество» с приоритетом экономии дорогого кВт·ч в тарифах РФ, подключая управляемую конденсацию и тепловой насос с буферным баком.
+            </p>
+
+            <!-- Scenario Quick-Pills -->
+            <div class="quick-pills reveal delay-2" id="heroQuickPills">
+              <button type="button" class="quick-pill active" data-sc="rf_std">Средние тарифы РФ</button>
+              <button type="button" class="quick-pill" data-sc="exp_elec">Дорогая электроэнергия</button>
+              <button type="button" class="quick-pill" data-sc="exp_water">Дорогая вода</button>
+              <button type="button" class="quick-pill" data-sc="heatwave">Высокое испарение / жара</button>
+            </div>
+
+            <div class="hero-cta-row reveal delay-3">
+              <a href="#digital-twin" class="btn btn-tiffany">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>Командный центр 24ч</span>
+              </a>
+              <a href="#code-studio" class="btn btn-glass">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <span>Код 13 файлов</span>
+              </a>
+            </div>
+
+            <!-- 3 Animated SVG Radial KPI Rings -->
+            <div class="kpi-rings-grid reveal delay-3">
+              <div class="crystal-card tilt-card ring-card">
+                <svg class="ring-svg" viewBox="0 0 58 58">
+                  <circle class="ring-track" cx="29" cy="29" r="24"></circle>
+                  <circle class="ring-progress" cx="29" cy="29" r="24" stroke="#00F5D4" style="stroke-dashoffset: 56;"></circle>
+                </svg>
+                <div>
+                  <div class="ring-val">5 500–7 000 л</div>
+                  <div class="ring-delta">−30…45% воды</div>
+                  <div class="ring-lbl">против 10 000 л/сут</div>
+                </div>
+              </div>
+
+              <div class="crystal-card tilt-card ring-card">
+                <svg class="ring-svg" viewBox="0 0 58 58">
+                  <circle class="ring-track" cx="29" cy="29" r="24"></circle>
+                  <circle class="ring-progress" cx="29" cy="29" r="24" stroke="#38BDF8" style="stroke-dashoffset: 38;"></circle>
+                </svg>
+                <div>
+                  <div class="ring-val">1 300–1 550 кВт·ч</div>
+                  <div class="ring-delta">−10…25% эл-ва</div>
+                  <div class="ring-lbl">против 1 700 кВт·ч</div>
+                </div>
+              </div>
+
+              <div class="crystal-card tilt-card ring-card">
+                <svg class="ring-svg" viewBox="0 0 58 58">
+                  <circle class="ring-track" cx="29" cy="29" r="24"></circle>
+                  <circle class="ring-progress" cx="29" cy="29" r="24" stroke="#A78BFA" style="stroke-dashoffset: 0;"></circle>
+                </svg>
+                <div>
+                  <div class="ring-val">350 кг/сут</div>
+                  <div class="ring-delta">100% плана</div>
+                  <div class="ring-lbl">100 + 250 кг урожая</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Isometric Dual-Greenhouse Holographic Reactor -->
+          <div class="crystal-card tilt-card reactor-card reveal delay-2">
+            <div class="reactor-top-bar mono">
+              <span>ISOMETRIC HOLOGRAPHIC REACTOR</span>
+              <span style="color:var(--bio-aqua);" id="isoScenarioBadge">СЦЕНАРИЙ: СРЕДНИЕ ТАРИФЫ РФ</span>
+            </div>
+
+            <svg viewBox="0 0 500 355" style="width:100%;height:auto;display:block;" role="img" aria-label="Изометрический голографический реактор двух теплиц">
+              <defs>
+                <linearGradient id="isoRoof1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0ABAB5" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#00F5D4" stop-opacity="0.16" />
+                </linearGradient>
+                <linearGradient id="isoRoof2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.18" />
+                </linearGradient>
+                <linearGradient id="isoCoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0ABAB5" />
+                  <stop offset="50%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#A78BFA" />
+                </linearGradient>
+              </defs>
+
+              <!-- Isometric Ground Grid -->
+              <polygon points="250,24 472,152 250,280 28,152" fill="none" stroke="rgba(10,186,181,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="139" y1="88" x2="361" y2="216" stroke="rgba(10,186,181,0.14)" stroke-width="1" />
+              <line x1="361" y1="88" x2="139" y2="216" stroke="rgba(10,186,181,0.14)" stroke-width="1" />
+
+              <!-- Animated Fluid & Power Conduits -->
+              <path d="M 148 134 L 250 226 L 352 134" fill="none" stroke="#0ABAB5" stroke-width="2.4" stroke-opacity="0.65" />
+              <path d="M 148 144 L 250 238 L 352 144" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.55" stroke-dasharray="5 5" />
+
+              <!-- Traveling Telemetry Packets -->
+              <circle r="4.5" fill="#00F5D4">
+                <animateMotion id="animFlow1" dur="2.2s" repeatCount="indefinite" path="M 148 134 L 250 226 L 352 134" />
+              </circle>
+              <circle r="4.5" fill="#A78BFA">
+                <animateMotion id="animFlow2" dur="2.5s" repeatCount="indefinite" path="M 352 144 L 250 238 L 148 144" />
+              </circle>
+
+              <!-- GH-1 ISOMETRIC GREENHOUSE (TOMATOES) -->
+              <g class="iso-gh-group" id="isoGh1Group">
+                <!-- Base -->
+                <polygon points="124,78 194,118 124,158 54,118" fill="rgba(10,186,181,0.18)" stroke="#0ABAB5" stroke-width="1.5" />
+                <!-- Walls & Prism Roof -->
+                <polygon points="54,118 54,84 124,44 124,78" fill="rgba(10,186,181,0.14)" stroke="#81D8D0" stroke-width="1.2" />
+                <polygon points="124,44 194,84 194,118 124,78" fill="url(#isoRoof1)" stroke="#00F5D4" stroke-width="1.4" />
+                <polygon points="54,84 124,124 194,84 124,44" fill="url(#isoRoof1)" stroke="#00F5D4" stroke-width="1.6" />
+                <!-- Telemetry Tag -->
+                <rect x="26" y="14" width="166" height="44" rx="11" fill="#041517" stroke="#0ABAB5" stroke-width="1.4" />
+                <text x="38" y="32" fill="#00F5D4" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GH-1 · ТОМАТЫ (100 КГ)</text>
+                <text x="38" y="48" fill="#ECFEFE" font-family="JetBrains Mono, monospace" font-size="10" id="isoGh1Tag">Score: 71.8 · Почва: 69.5%</text>
+              </g>
+
+              <!-- GH-2 ISOMETRIC GREENHOUSE (CUCUMBERS) -->
+              <g class="iso-gh-group" id="isoGh2Group">
+                <polygon points="376,78 446,118 376,158 306,118" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="1.5" />
+                <polygon points="306,118 306,84 376,44 376,78" fill="rgba(56,189,248,0.14)" stroke="#81D8D0" stroke-width="1.2" />
+                <polygon points="376,44 446,84 446,118 376,78" fill="url(#isoRoof2)" stroke="#38BDF8" stroke-width="1.4" />
+                <polygon points="306,84 376,124 446,84 376,44" fill="url(#isoRoof2)" stroke="#38BDF8" stroke-width="1.6" />
+                <rect x="308" y="14" width="166" height="44" rx="11" fill="#041517" stroke="#38BDF8" stroke-width="1.4" />
+                <text x="320" y="32" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GH-2 · ОГУРЦЫ (250 КГ)</text>
+                <text x="320" y="48" fill="#ECFEFE" font-family="JetBrains Mono, monospace" font-size="10" id="isoGh2Tag">Score: 83.6 · Почва: 76.8%</text>
+              </g>
+
+              <!-- CENTRAL CONDENSATION & HEAT PUMP + BUFFER CORE -->
+              <g class="iso-gh-group" id="isoCoreGroup">
+                <polygon points="250,194 316,232 250,270 184,232" fill="#05191B" stroke="url(#isoCoreGrad)" stroke-width="2.2" />
+                <polygon points="250,206 298,232 250,258 202,232" fill="rgba(0,245,212,0.12)" stroke="#00F5D4" stroke-width="1.2" />
+                <rect x="132" y="282" width="236" height="54" rx="13" fill="#041517" stroke="url(#isoCoreGrad)" stroke-width="1.6" />
+                <text x="250" y="303" text-anchor="middle" fill="#00F5D4" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CONDENSATION &amp; HEAT PUMP CORE</text>
+                <text x="250" y="321" text-anchor="middle" fill="#ECFEFE" font-family="JetBrains Mono, monospace" font-size="10.5" id="isoCoreTag">Конденсация: 0.40 · Буфер: 64.8 кВт·ч</text>
+              </g>
+            </svg>
+
+            <div class="reactor-telemetry-strip mono" id="isoFocusReadout">
+              <div>
+                <div style="color:var(--ink-muted);font-size:10px;">АКТИВНЫЙ КОНТУР</div>
+                <div style="color:var(--bio-aqua);font-weight:700;" id="isoFocusTitle">Единый объект (GH-1 + GH-2)</div>
+              </div>
+              <div>
+                <div style="color:var(--ink-muted);font-size:10px;">МИКРОКЛИМАТ</div>
+                <div style="color:var(--ink-primary);font-weight:700;" id="isoFocusClimate">22.0 °C · Влажн. 68–76%</div>
+              </div>
+              <div>
+                <div style="color:var(--ink-muted);font-size:10px;">ПРИОРИТЕТ</div>
+                <div style="color:var(--prism-sky);font-weight:700;" id="isoFocusPriority">Экономия кВт·ч</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 5 PRINCIPLES & 4 ECONOMIC SCENARIOS -->
+    <section id="scenarios">
+      <div class="container">
+        <div class="eyebrow-tag mono reveal">HYBRID METHOD · 5 CORE PRINCIPLES</div>
+        <h2 class="reveal">Управление компромиссом между водой и электричеством</h2>
+
+        <div class="principles-bento">
+          <div class="crystal-card tilt-card p-card span-2 reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">01 · TARIFF WEIGHT</span>
+            </div>
+            <h3>Электричество важнее воды по деньгам</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              В российских тарифах 1 кВт·ч значительно дороже нескольких литров воды. Система в первую очередь защищает электропотребление.
+            </p>
+          </div>
+
+          <div class="crystal-card tilt-card p-card span-2 reveal delay-1">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="12" r="5"></circle>
+                  <circle cx="15" cy="12" r="5"></circle>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">02 · UNIFIED OBJECT</span>
+            </div>
+            <h3>Две теплицы = одна система</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              Ресурсы распределяются не «поровну», а туда, где сейчас выше отдача по оценке срочности <span class="mono" style="color:var(--bio-aqua);">Plant Demand Score</span>.
+            </p>
+          </div>
+
+          <div class="crystal-card tilt-card p-card span-2 reveal delay-2">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">03 · CONDENSATION</span>
+            </div>
+            <h3>Конденсация — управляемое действие</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              Режимы <span class="mono" style="color:var(--bio-aqua);">0 / 0.3–0.5 / 0.7–1.0</span> включаются только когда экономия воды перекрывает затраты на кВт·ч.
+            </p>
+          </div>
+
+          <div class="crystal-card tilt-card p-card span-3 reveal delay-1">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">04 · SOFT CORRIDORS</span>
+            </div>
+            <h3>Мягкие коридоры вместо жёстких уставок</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              Растения держатся в допустимом диапазоне влажности и света, внутри которого можно гибко жертвовать одним ресурсом ради другого без потери урожая 350 кг/сут.
+            </p>
+          </div>
+
+          <div class="crystal-card tilt-card p-card span-3 reveal delay-2">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="icon-badge">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">05 · TIME &amp; TARIFFS</span>
+            </div>
+            <h3>Учёт времени и тарифов</h3>
+            <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);">
+              Тепловой насос (COP 3.4) + буферный бак (120 кВт·ч) заряжаются в период низкого ночного тарифа и отдают тепло в дневной пик.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Economic Scenarios + Dynamic Priority Balance Meter -->
+        <div class="crystal-card scenario-matrix-panel reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <span class="mono" style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;">ADAPTIVE ECONOMIC SCENARIOS</span>
+              <h3 style="margin-top:4px;font-size:1.25rem;">Переключатель экономических условий и балансир приоритетов</h3>
+            </div>
+            <span class="status-pill mono">СИНХРОНИЗИРОВАНО С ЦИФРОВЫМ ДВОЙНИКОМ</span>
+          </div>
+
+          <div class="scenario-cards-4" id="scenarioCardsMatrix">
+            <button type="button" class="sc-tile active" data-sc="rf_std">
+              <strong style="font-size:13.5px;">Средние тарифы РФ</strong>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:5px;">Умеренная конденсация + акцент на экономии кВт·ч</div>
+              <div class="mono" style="font-size:11px;color:var(--bio-aqua);margin-top:8px;">45 ₽/м³ · 6.80 / 3.10 ₽/кВт·ч</div>
+            </button>
+
+            <button type="button" class="sc-tile" data-sc="exp_elec">
+              <strong style="font-size:13.5px;">Дорогая электроэнергия</strong>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:5px;">Минимальная конденсация, сдвиг нагрузки на ночь</div>
+              <div class="mono" style="font-size:11px;color:var(--prism-sky);margin-top:8px;">35 ₽/м³ · 11.50 / 5.20 ₽/кВт·ч</div>
+            </button>
+
+            <button type="button" class="sc-tile" data-sc="exp_water">
+              <strong style="font-size:13.5px;">Дорогая вода</strong>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:5px;">Активная конденсация (0.7–1.0) для возврата влаги</div>
+              <div class="mono" style="font-size:11px;color:var(--prism-violet);margin-top:8px;">280 ₽/м³ · 5.50 / 2.50 ₽/кВт·ч</div>
+            </button>
+
+            <button type="button" class="sc-tile" data-sc="heatwave">
+              <strong style="font-size:13.5px;">Высокое испарение / жара</strong>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:5px;">Временное усиление конденсации + разряд буфера</div>
+              <div class="mono" style="font-size:11px;color:var(--bio-aqua);margin-top:8px;">+33 °C · Испарение ×1.55</div>
+            </button>
+          </div>
+
+          <div class="priority-balancer">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;">
+              <span style="color:var(--tiffany);">Приоритет: ЭЛЕКТРИЧЕСТВО (кВт·ч)</span>
+              <span class="mono" style="color:var(--bio-aqua);" id="balancerLabel">Баланс: 72% Электричество / 28% Вода</span>
+              <span style="color:var(--prism-violet);">Приоритет: ВОДА (л/сут)</span>
+            </div>
+            <div class="balancer-track">
+              <div class="balancer-thumb" id="balancerThumb" style="left: 28%;"></div>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-secondary);" id="balancerBehavior">
+              Поведение системы: умеренная конденсация (0.40) + заряд теплового буфера ночью для снижения дневного расхода электричества.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE ARCHITECTURE & OBJECTIVE FUNCTION CALCULATOR -->
+    <section id="architecture">
+      <div class="container">
+        <div class="eyebrow-tag mono reveal">ORBITAL TELEMETRY PIPELINE · OBJECTIVE J</div>
+        <h2 class="reveal">Архитектура решения и целевая функция</h2>
+
+        <div class="crystal-card arch-shell reveal">
+          <div class="arch-nodes-5" id="archPipelineBtns">
+            <button type="button" class="arch-node active" data-idx="0">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">01 · SENSORS</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+              <strong style="font-size:13.5px;">Датчики двух теплиц</strong>
+            </button>
+
+            <button type="button" class="arch-node" data-idx="1">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">02 · DEMAND SCORE</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <strong style="font-size:13.5px;">Plant Demand Score</strong>
+            </button>
+
+            <button type="button" class="arch-node" data-idx="2">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">03 · FORECAST</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                <polyline points="16 7 22 7 22 13"></polyline>
+              </svg>
+              <strong style="font-size:13.5px;">Прогноз на 1–6 часов</strong>
+            </button>
+
+            <button type="button" class="arch-node" data-idx="3">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">04 · OPTIMIZER</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+              </svg>
+              <strong style="font-size:13.5px;">Глобальный оптимизатор</strong>
+            </button>
+
+            <button type="button" class="arch-node" data-idx="4">
+              <span class="mono" style="font-size:11px;color:var(--bio-aqua);">05 · ACTUATION</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              <strong style="font-size:13.5px;">Управляющие воздействия</strong>
+            </button>
+          </div>
+
+          <svg class="signal-conduit-svg" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="conduitPrismGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0ABAB5" />
+                <stop offset="50%" stop-color="#00F5D4" />
+                <stop offset="100%" stop-color="#A78BFA" />
+              </linearGradient>
+            </defs>
+            <path class="conduit-rail" d="M 100 6 L 100 26 L 900 26 L 900 44" />
+            <path class="conduit-rail" d="M 300 6 L 300 26" />
+            <path class="conduit-rail" d="M 500 6 L 500 26" />
+            <path class="conduit-rail" d="M 700 6 L 700 26" />
+            <path class="conduit-pulse" d="M 100 6 L 100 26 L 900 26 L 900 44" />
+            <path class="conduit-pulse" style="animation-delay:-1.1s;" d="M 300 6 L 300 26 L 700 26 L 700 6" />
+          </svg>
+
+          <div class="arch-drawer">
+            <div>
+              <span class="mono" style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;" id="drawerMod">МОДУЛЬ: src/sensors/generator.py</span>
+              <h3 style="margin-top:6px;font-size:1.18rem;" id="drawerTitle">Датчики двух умных теплиц</h3>
+              <p style="margin-top:8px;font-size:13.5px;color:var(--ink-secondary);" id="drawerDesc">
+                Непрерывный опрос датчиков в GH-1 (Томаты) и GH-2 (Огурцы): уровень освещения (PPFD), влажность воздуха (%), влажность почвы (%) и температура (°C).
+              </p>
+            </div>
+            <div class="math-pill-box" id="drawerFormula">
+              SensorReading(hour, greenhouse, soil_moisture, air_humidity, solar_light_ppfd, air_temp_c)
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Objective Function Calculator -->
+        <div class="crystal-card obj-calc-card reveal">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;">INTERACTIVE OBJECTIVE FUNCTION CALCULATOR</span>
+            <h3 style="margin-top:6px;font-size:1.22rem;">Калькулятор целевой функции оптимизатора</h3>
+            <div class="math-pill-box" style="margin-top:12px;">
+              min J = cost_water × water_used + cost_elec × electricity_used + penalty × max(0, target_yield − actual_yield)
+            </div>
+
+            <div style="margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+              <div>
+                <div class="range-top"><span>Вода (л/сут)</span><span class="range-badge" id="calcWaterVal">6 120 л</span></div>
+                <input type="range" id="calcWaterInput" min="5000" max="10000" step="100" value="6120" />
+              </div>
+              <div>
+                <div class="range-top"><span>Эл-во (кВт·ч)</span><span class="range-badge" id="calcElecVal">1 410 кВт·ч</span></div>
+                <input type="range" id="calcElecInput" min="1200" max="1750" step="10" value="1410" />
+              </div>
+              <div>
+                <div class="range-top"><span>Урожай (кг)</span><span class="range-badge" id="calcYieldVal">350 кг</span></div>
+                <input type="range" id="calcYieldInput" min="320" max="350" step="1" value="350" />
+              </div>
+            </div>
+          </div>
+
+          <div class="obj-breakdown-grid">
+            <div class="obj-metric-tile">
+              <div style="font-size:11.5px;color:var(--ink-muted);">Затраты на воду</div>
+              <div class="mono" style="font-size:18px;font-weight:700;color:var(--tiffany);margin-top:4px;" id="calcResWater">275 ₽</div>
+              <div style="font-size:11px;color:var(--ink-secondary);">по текущему тарифу</div>
+            </div>
+            <div class="obj-metric-tile">
+              <div style="font-size:11.5px;color:var(--ink-muted);">Затраты на электричество</div>
+              <div class="mono" style="font-size:18px;font-weight:700;color:var(--prism-sky);margin-top:4px;" id="calcResElec">7 896 ₽</div>
+              <div style="font-size:11px;color:var(--ink-secondary);">средневзвешенный тариф</div>
+            </div>
+            <div class="obj-metric-tile">
+              <div style="font-size:11.5px;color:var(--ink-muted);">Штраф за недобор (180 ₽/кг)</div>
+              <div class="mono" style="font-size:18px;font-weight:700;color:var(--prism-violet);margin-top:4px;" id="calcResPenalty">0 ₽</div>
+              <div style="font-size:11px;color:var(--bio-aqua);">план 350 кг/сут</div>
+            </div>
+            <div class="obj-metric-tile" style="border-color:var(--bio-aqua);">
+              <div style="font-size:11.5px;color:var(--ink-muted);">Итоговая функция J</div>
+              <div class="mono" style="font-size:19px;font-weight:700;color:var(--bio-aqua);margin-top:4px;" id="calcResTotal">8 171 ₽</div>
+              <div style="font-size:11px;color:var(--ink-secondary);" id="calcResDelta">Экономия: 3 829 ₽/сут</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 24-HOUR DIGITAL TWIN COMMAND CENTER -->
+    <section id="digital-twin">
+      <div class="container">
+        <div class="eyebrow-tag mono reveal">DIGITAL TWIN · 24H COMMAND CENTER</div>
+        <h2 class="reveal">Цифровой двойник двух теплиц</h2>
+
+        <!-- Playback & Time Scrubber -->
+        <div class="crystal-card twin-toolbar reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-tiffany btn-sm" id="btnTwinPlay">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span id="twinPlayText">Автопрогон 24ч</span>
+            </button>
+            <button type="button" class="btn btn-glass btn-sm" id="btnTwinStep">Шаг +1ч</button>
+            <button type="button" class="btn btn-glass btn-sm" id="btnTwinReset">Сброс</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:250px;">
+            <span class="mono" style="font-size:12.5px;color:var(--bio-aqua);font-weight:700;white-space:nowrap;" id="twinClockDisplay">09:00 · День</span>
+            <input type="range" id="twinHourRange" min="0" max="23" step="1" value="9" aria-label="Час суток" />
+            <span class="mono" style="font-size:11px;color:var(--ink-muted);">23:00</span>
+          </div>
+        </div>
+
+        <div class="twin-grid">
+          <!-- Left Sliders -->
+          <div class="crystal-card twin-sliders-panel">
+            <h3 style="margin-bottom:16px;">Параметры тарифов и среды</h3>
+
+            <div class="range-block">
+              <div class="range-top">
+                <span>Дневной тариф кВт·ч</span>
+                <span class="range-badge" id="valDayElec">6.80 ₽/кВт·ч</span>
+              </div>
+              <input type="range" id="inpDayElec" min="3.0" max="14.0" step="0.2" value="6.8" />
+            </div>
+
+            <div class="range-block">
+              <div class="range-top">
+                <span>Ночной тариф кВт·ч</span>
+                <span class="range-badge" id="valNightElec">3.10 ₽/кВт·ч</span>
+              </div>
+              <input type="range" id="inpNightElec" min="1.5" max="8.0" step="0.1" value="3.1" />
+            </div>
+
+            <div class="range-block">
+              <div class="range-top">
+                <span>Тариф на воду</span>
+                <span class="range-badge" id="valWater">45 ₽/м³</span>
+              </div>
+              <input type="range" id="inpWater" min="20" max="300" step="5" value="45" />
+            </div>
+
+            <div class="range-block">
+              <div class="range-top">
+                <span>Внешняя температура</span>
+                <span class="range-badge" id="valAmbientTemp">22 °C</span>
+              </div>
+              <input type="range" id="inpAmbientTemp" min="14" max="38" step="1" value="22" />
+            </div>
+
+            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:12.5px;color:var(--ink-secondary);line-height:1.55;" id="twinScenarioNote">
+              Активный сценарий: Средние тарифы РФ. Умеренная конденсация и ночная зарядка теплового буфера.
+            </div>
+          </div>
+
+          <!-- Right Gauges + Crosshair Chart + Totals -->
+          <div>
+            <div class="gauges-4-row">
+              <div class="crystal-card gauge-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Plant Demand Score GH-1</div>
+                <div class="mono" style="font-size:21px;font-weight:700;color:var(--bio-aqua);margin-top:4px;" id="gTomScore">71.8</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);" id="gTomMeta">Томаты · Почва 69.5%</div>
+                <div class="gauge-bar"><div class="gauge-bar-fill" id="gTomBar" style="width:71.8%;"></div></div>
+              </div>
+
+              <div class="crystal-card gauge-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Plant Demand Score GH-2</div>
+                <div class="mono" style="font-size:21px;font-weight:700;color:var(--prism-sky);margin-top:4px;" id="gCucScore">83.6</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);" id="gCucMeta">Огурцы · Почва 76.8%</div>
+                <div class="gauge-bar"><div class="gauge-bar-fill" id="gCucBar" style="width:83.6%;"></div></div>
+              </div>
+
+              <div class="crystal-card gauge-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Режим конденсации</div>
+                <div class="mono" style="font-size:21px;font-weight:700;color:var(--tiffany);margin-top:4px;" id="gCondMode">0.40</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);" id="gCondMeta">Частичный возврат</div>
+                <div class="gauge-bar"><div class="gauge-bar-fill" id="gCondBar" style="width:40%;"></div></div>
+              </div>
+
+              <div class="crystal-card gauge-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Заряд буферного бака</div>
+                <div class="mono" style="font-size:21px;font-weight:700;color:var(--prism-violet);margin-top:4px;" id="gBufCharge">64.8 кВт·ч</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);" id="gBufMeta">54% из 120 кВт·ч</div>
+                <div class="gauge-bar"><div class="gauge-bar-fill" id="gBufBar" style="width:54%;"></div></div>
+              </div>
+            </div>
+
+            <!-- Dual Series SVG Chart with Interactive Hover Crosshair -->
+            <div class="crystal-card chart-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+                <div>
+                  <h3 style="font-size:1rem;">Baseline (10 000 л / 1 700 кВт·ч) vs Гибридный метод</h3>
+                  <div style="font-size:12px;color:var(--ink-secondary);">Наведите курсор на график для инспекции почасового перекрестия</div>
+                </div>
+                <div class="seg-tabs" id="chartSeriesTabs">
+                  <button type="button" class="seg-tab active" data-series="elec">Электричество (кВт·ч)</button>
+                  <button type="button" class="seg-tab" data-series="water">Вода (л)</button>
+                  <button type="button" class="seg-tab" data-series="cost">Стоимость (₽)</button>
+                </div>
+              </div>
+
+              <div class="chart-tooltip" id="chartCrosshairTip">
+                09:00 · Baseline: 78.0 кВт·ч · Гибрид: 58.4 кВт·ч (−25%)
+              </div>
+
+              <svg id="dualChartSvg" viewBox="0 0 760 215" style="width:100%;height:215px;display:block;cursor:crosshair;"></svg>
+            </div>
+
+            <!-- 24h Summary Cards -->
+            <div class="daily-summary-4">
+              <div class="crystal-card summary-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Вода за 24ч</div>
+                <div class="mono" style="font-size:18px;font-weight:700;margin-top:4px;" id="sum24Water">6 120 л</div>
+                <div style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;margin-top:2px;" id="sum24WaterSave">−39% к Baseline</div>
+              </div>
+              <div class="crystal-card summary-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Электричество за 24ч</div>
+                <div class="mono" style="font-size:18px;font-weight:700;margin-top:4px;" id="sum24Elec">1 412 кВт·ч</div>
+                <div style="font-size:11.5px;color:var(--bio-aqua);font-weight:700;margin-top:2px;" id="sum24ElecSave">−17% к Baseline</div>
+              </div>
+              <div class="crystal-card summary-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Затраты за сутки</div>
+                <div class="mono" style="font-size:18px;font-weight:700;margin-top:4px;" id="sum24Cost">8 410 ₽</div>
+                <div style="font-size:11.5px;color:var(--prism-sky);font-weight:700;margin-top:2px;" id="sum24CostSave">Экономия: 3 600 ₽</div>
+              </div>
+              <div class="crystal-card summary-tile">
+                <div style="font-size:11px;color:var(--ink-muted);">Урожай за сутки</div>
+                <div class="mono" style="font-size:18px;font-weight:700;color:var(--bio-aqua);margin-top:4px;">350.0 кг</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary);font-weight:600;margin-top:2px;">100 + 250 кг (100% план)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ALL 13 REPOSITORY FILES STUDIO -->
+    <section id="code-studio">
+      <div class="container">
+        <div class="eyebrow-tag mono reveal">COMPLETE CODEBASE · 13 REPOSITORY FILES</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2 class="reveal">Полные программные реализации в коде</h2>
+            <p style="margin-top:8px;color:var(--ink-secondary);max-width:740px;font-size:14.5px;">
+              Все 13 модулей репозитория <span class="mono" style="color:var(--bio-aqua);">smart-greenhouse-ai</span> с подсветкой синтаксиса, поиском по дереву файлов, скачиванием и запуском сравнительной симуляции всех 4 сценариев в терминале.
+            </p>
+          </div>
+          <button type="button" class="btn btn-tiffany" id="btnRunAllScenarios">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span>Запустить симуляцию всех сценариев</span>
+          </button>
+        </div>
+
+        <div class="studio-shell reveal">
+          <div class="studio-topbar">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="window-leds" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="mono" style="font-size:12.5px;color:#00F5D4;" id="studioCurrentPath">requirements.txt</span>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-glass btn-sm" style="background:#06181A;color:#ECFEFE;border-color:rgba(10,186,181,0.35);" id="btnStudioCopy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="studioCopyText">Копировать код</span>
+              </button>
+              <button type="button" class="btn btn-tiffany btn-sm" id="btnStudioDownload">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Скачать файл</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-body">
+            <aside class="studio-sidebar">
+              <input type="text" class="studio-filter" id="studioSearchInput" placeholder="Фильтр по 13 файлам..." aria-label="Поиск по файлам" />
+              <div id="studioTreeMount"></div>
+            </aside>
+
+            <div class="studio-editor-col">
+              <div class="code-viewport" id="studioCodeMount"></div>
+
+              <div class="terminal-dock">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                  <span class="mono" style="font-size:12px;color:#00F5D4;font-weight:700;">
+                    TERMINAL · python scripts/run_simulation.py --all-scenarios
+                  </span>
+                  <span class="mono" style="font-size:11px;color:#81D8D0;">
+                    Baseline: 10 000 л/сут · 1 700 кВт·ч/сут · 350 кг/сут
+                  </span>
+                </div>
+                <div class="terminal-output" id="studioTerminalOut">Нажмите «Запустить симуляцию всех сценариев», чтобы выполнить расчёт гибридного оптимизатора сразу по всем 4 сценариям и сравнить результаты с Baseline.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PITCH TELEPROMPTER -->
+    <section id="defense" style="border-bottom:none;">
+      <div class="container">
+        <div class="crystal-card teleprompter-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="eq-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--bio-aqua);font-weight:700;">PITCH TELEPROMPTER · ФОРМУЛИРОВКА ДЛЯ ЗАЩИТЫ</span>
+            </div>
+
+            <button type="button" class="btn btn-tiffany btn-sm" id="btnCopyTeleprompter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="teleprompterCopyText">Скопировать речь</span>
+            </button>
+          </div>
+
+          <p class="pitch-text" id="teleprompterText">
+            «Мы реализовали гибридный метод оптимизации ресурсов. Система рассматривает две теплицы как единый объект с общими ресурсами и умеет управлять компромиссом между водой и электричеством. В российских условиях приоритет отдаётся экономии более дорогого ресурса — электричества. Конденсация включается только тогда, когда это экономически выгодно. В результате при сохранении плана производства 350 кг/сутки мы получаем экономию воды 30–45% и электричества 10–25%.»
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Technical Footer without any personal/author credits -->
+  <footer>
+    <div class="container footer-row">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-prism-icon" style="width:32px;height:32px;" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7.2 21 16.8 12 22 3 16.8 3 7.2 12 2" stroke="#0ABAB5"></polygon>
+            <polyline points="3.3 7.5 12 12.5 20.7 7.5" stroke="#38BDF8"></polyline>
+            <line x1="12" y1="22" x2="12" y2="12.5" stroke="#00F5D4"></line>
+          </svg>
+        </span>
+        <span class="mono" style="font-size:12.5px;color:var(--ink-secondary);font-weight:600;">
+          SmartGreenhouseAI · Hybrid Resource Optimization Engine · Python 3.10+ · MIT
+        </span>
+      </div>
+
+      <div style="display:flex;gap:20px;font-size:12.5px;">
+        <a href="#overview" style="color:var(--ink-secondary);text-decoration:none;">Обзор</a>
+        <a href="#scenarios" style="color:var(--ink-secondary);text-decoration:none;">Сценарии</a>
+        <a href="#digital-twin" style="color:var(--ink-secondary);text-decoration:none;">Цифровой двойник</a>
+        <a href="#code-studio" style="color:var(--ink-secondary);text-decoration:none;">Код 13 файлов</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-pill" id="toastBanner">Скопировано</div>
+
+  <!-- Data Modules -->
+  <script defer src="js/data/scenarios.js"></script>
+  <script defer src="js/data/repoFiles.js"></script>
+
+  <!-- Visual & UI Effects -->
+  <script defer src="js/effects/auroraCanvas.js"></script>
+  <script defer src="js/effects/uiEffects.js"></script>
+
+  <!-- Core Feature Modules -->
+  <script defer src="js/modules/architecture.js"></script>
+  <script defer src="js/modules/digitalTwin.js"></script>
+  <script defer src="js/modules/codeStudio.js"></script>
+  <script defer src="js/modules/teleprompter.js"></script>
+
+  <!-- Application Bootstrap -->
+  <script defer src="js/main.js"></script>
+</body>
+</html>
