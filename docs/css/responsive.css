@@ -1,0 +1,25 @@
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+
+@media (max-width: 1140px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .span-2, .span-3 { grid-column: span 6; }
+  .scenario-cards-4 { grid-template-columns: repeat(2, 1fr); }
+  .arch-nodes-5 { grid-template-columns: 1fr; }
+  .signal-conduit-svg { display: none; }
+  .arch-drawer { grid-template-columns: 1fr; }
+  .obj-calc-card { grid-template-columns: 1fr; }
+  .twin-grid { grid-template-columns: 1fr; }
+  .studio-body { grid-template-columns: 1fr; }
+  .studio-sidebar { max-height: 230px; border-right: none; border-bottom: 1px solid rgba(10, 186, 181, 0.2); }
+}
+
+@media (max-width: 768px) {
+  .nav-menu, .status-pill { display: none; }
+  .kpi-rings-grid { grid-template-columns: 1fr; }
+  .gauges-4-row { grid-template-columns: repeat(2, 1fr); }
+  .daily-summary-4 { grid-template-columns: repeat(2, 1fr); }
+  .scenario-cards-4 { grid-template-columns: 1fr; }
+  .obj-breakdown-grid { grid-template-columns: 1fr; }
+}
